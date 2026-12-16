@@ -56,7 +56,7 @@ if (!empty($errors)) {
 }
 
 // Настройки письма
-$to = 'e@digital19.ru';
+$to = 'hello@ooocr.ru, e@digital19.ru';
 $subject = '=?UTF-8?B?' . base64_encode('Новая заявка с сайта Цифровые решения!!!') . '?=';
 
 // Формируем HTML-письмо

@@ -4,20 +4,30 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>IT-компания «Цифровые решения»</title>
+    <title>IT-компания «Цифровые решения» — разработка сайтов и IT-интеграция</title>
+    <meta name="description"
+        content="ООО «Цифровые решения»: разработка сайтов, корпоративных порталов, плагинов, 1С-решений и продвижение проектов. Полный цикл — от идеи до масштабирования.">
+    <meta name="theme-color" content="#0A0F1A">
     <meta name="author" lang="en" content="IT company «Digital Solutions»">
     <meta name="author" lang="ru" content="IT-компания «Цифровые решения»">
+    <meta name="enot" content="8541fb29" />
+    <link rel="icon" type="image/png" href="./image/logo/logoBulbBrain.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
     <link
-        href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&family=Space+Grotesk:wght@400;500;600&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&amp;family=Space+Grotesk:wght@400;500;600&amp;display=swap"
         rel="stylesheet">
     <link rel="stylesheet" href="./style/normalize.css">
     <link rel="stylesheet" href="./style/style.css">
     <link rel="stylesheet" href="./style/project.css">
+    <noscript><style>.reveal { opacity: 1 !important; transform: none !important; }</style></noscript>
 </head>
 
 <body>
+    <a class="skip-link" href="#main">Перейти к содержимому</a>
+
     <!-- Лоадер -->
     <div class="loader-wrapper" id="loaderWrapper">
         <div class="digital-loader">
@@ -58,65 +68,88 @@
     <div class="bg-animate"></div>
     <div class="moving-gradient"></div>
     <div class="grid-lines"></div>
+    <canvas class="atom-bg" id="atomBg" aria-hidden="true"></canvas>
     <div class="cursor-glow" id="cursorGlow"></div>
 
     <header>
         <div class="container">
             <div class="navbar">
                 <div class="logo">
-                    <a href="index.html" style="text-decoration: none;" id="trigger">
+                    <a href="index.html" id="trigger">
                         <div class="logo">
                             <div class="container-logo-liner">
-                                <img class="logo-title" src="./image/logo/logoBulbBrain.png" alt="Цифровые Решения"
-                                    srcset="">
-                                <h1>Цифровые<span style="color:#fcfcfc;"> Решения</span></h1>
-                                <img class="logo-title hidden-object" src="./image/logo/Imprint.png"
-                                    alt="Цифровые Решения" srcset="" id="object">
+                                <img class="logo-title" src="./image/logo/logoBulbBrain.png" alt="" width="45"
+                                    height="45">
+                                <span class="logo-name">Цифровые<span style="color:#fcfcfc;"> Решения</span></span>
+                                <img class="logo-title hidden-object" src="./image/logo/Imprint.png" alt="" width="45"
+                                    height="45" id="object">
                             </div>
                             <p>IT-интеграция и инновации</p>
                         </div>
                     </a>
                 </div>
 
-                <div class="burger" id="burgerMenu">
-                    <i class="fas fa-bars"></i>
-                </div>
+                <button class="burger" id="burgerMenu" type="button" aria-label="Открыть меню"
+                    aria-controls="navLinks" aria-expanded="false">
+                    <i class="fas fa-bars" aria-hidden="true"></i>
+                </button>
 
                 <ul class="nav-links" id="navLinks">
-                    <li><a href="#home" data-page="home" class="nav-link active">Главная</a></li>
+                    <li><a href="#home" class="nav-link active">Главная</a></li>
                     <li><a href="#services" class="nav-link">Услуги</a></li>
+                    <li><a href="./prices.html" class="nav-link">Цены</a></li>
                     <li><a href="#portfolio" class="nav-link">Портфолио</a></li>
-                    <li><a href="#partners" class="nav-link">Клиенты и Партнёры</a></li>
+                    <li><a href="./payment.html" class="nav-link">Оплата</a></li>
                     <li><a href="#contact" class="nav-link">Контакты</a></li>
-                    <li><a href="./projects.html" data-page="projects">Собственные решения</a></li>
-                    <li><a href="https://max.ooocr.ru" target="_blank" class="btn btn-primary btn-pulse btn-nav">Написать в чат</a></li>
+                    <li><a href="./projects.html" class="nav-link">Решения</a></li>
+                    <li>
+                        <a href="https://max.ooocr.ru" target="_blank" rel="noopener noreferrer"
+                            class="btn btn-primary btn-pulse btn-nav">Написать в чат</a>
+                    </li>
                 </ul>
             </div>
         </div>
+        <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
     </header>
 
-    <main>
+    <main id="main">
         <section id="home">
             <div class="container">
                 <div class="hero">
                     <div class="hero-content reveal">
-                        <h1>Создаём <span class="gradient-text">IT-решения</span> которые двигают бизнес</h1>
+                        <h1>Создаём <span class="gradient-text">IT-решения</span>, которые двигают бизнес</h1>
                         <p>
                             ООО «Цифровые решения» — разработка сайтов, порталов, корпоративных систем и продвижение
-                            проектов. Полный цикл от идеи до масштабирования.
+                            проектов. Полный цикл: от идеи до масштабирования.
                         </p>
-                        <a href="#contact" class="btn btn-primary btn-pulse">Обсудить проект -></a>
+                        <div class="hero-actions">
+                            <a href="#contact" class="btn btn-primary btn-pulse">Обсудить проект <i
+                                    class="fas fa-arrow-right" aria-hidden="true"></i></a>
+                            <a href="#services" class="btn btn-outline">Наши услуги</a>
+                        </div>
+                        <div class="hero-note">
+                            <i class="fas fa-circle-check" aria-hidden="true"></i>
+                            Отвечаем в рабочее время, обычно в течение 15 минут
+                        </div>
                         <div class="hero-stats">
-                            <div class="stat"><span>20+</span><br>Проектов</div>
-                            <div class="stat"><span>24/7</span><br>Поддержка</div>
-                            <div class="stat"><span>100%</span><br>Результат</div>
+                            <div class="stat"><span>20+</span>Проектов</div>
+                            <div class="stat"><span>24/7</span>Поддержка</div>
+                            <div class="stat"><span>100%</span>Результат</div>
                         </div>
                     </div>
                     <div class="hero-visual reveal">
-                        <div id="bulb3d-container" class="bulb3d-container">
+                        <div class="bulb-showcase" id="bulbShowcase" tabindex="0" role="group"
+                            aria-label="Объёмная лампочка с мозгом — символ Цифровых Решений. Потяните мышью или используйте стрелки, чтобы повернуть.">
+                            <div class="bulb-rays" aria-hidden="true"></div>
+                            <div class="bulb-aura" aria-hidden="true"></div>
+                            <img class="bulb-fallback" src="./image/logo/logoBulbBrain.png"
+                                alt="Лампочка с мозгом — символ Цифровых Решений" width="273" height="286"
+                                draggable="false">
+                            <div id="bulb3d-container" class="bulb-canvas" aria-hidden="true"></div>
+                            <span class="bulb-shadow" aria-hidden="true"></span>
                         </div>
-                        <div class="bulb3d-hint">
-                            <i class="fas fa-hand-pointer"></i> Покрутите мышью
+                        <div class="bulb-hint">
+                            <i class="fas fa-hand-pointer" aria-hidden="true"></i> Потяните, чтобы повернуть
                         </div>
                     </div>
                 </div>
@@ -133,344 +166,348 @@
             <div class="container">
                 <div class="reveal">
                     <h2 class="section-title">Технологический стек</h2>
-                    <p class="section-sub">Современные инструменты, которые мы используем для создания различных
-                        продуктов от <br>
-                        премиум-класса, до верстки лендинга или разработки многостраничных сайтов</p>
+                    <p class="section-sub">Современные инструменты для создания продуктов любого масштаба — от
+                        премиум-класса до лендинга или многостраничного сайта</p>
                 </div>
 
                 <div class="tech-stack reveal">
                     <!-- Табы для переключения категорий -->
-                    <div class="tech-tabs">
-                        <button class="tab-btn active" data-tab="frontend">Frontend</button>
-                        <button class="tab-btn" data-tab="backend">Backend</button>
-                        <button class="tab-btn" data-tab="database">Базы данных</button>
-                        <button class="tab-btn" data-tab="cms">CMS / Движки / Конструкторы</button>
-                        <button class="tab-btn" data-tab="onec">1C-Решения</button>
+                    <div class="tech-tabs" role="tablist" aria-label="Категории технологий">
+                        <button class="tab-btn active" type="button" role="tab" id="tab-frontend" data-tab="frontend"
+                            aria-controls="frontend" aria-selected="true" tabindex="0">Frontend</button>
+                        <button class="tab-btn" type="button" role="tab" id="tab-backend" data-tab="backend"
+                            aria-controls="backend" aria-selected="false" tabindex="-1">Backend</button>
+                        <button class="tab-btn" type="button" role="tab" id="tab-database" data-tab="database"
+                            aria-controls="database" aria-selected="false" tabindex="-1">Базы данных</button>
+                        <button class="tab-btn" type="button" role="tab" id="tab-cms" data-tab="cms"
+                            aria-controls="cms" aria-selected="false" tabindex="-1">CMS / Движки / Конструкторы</button>
+                        <button class="tab-btn" type="button" role="tab" id="tab-onec" data-tab="onec"
+                            aria-controls="onec" aria-selected="false" tabindex="-1">1C-Решения</button>
                     </div>
 
                     <!-- FRONTEND (активная по умолчанию) -->
-                    <div class="tab-content active" id="frontend">
+                    <div class="tab-content active" id="frontend" role="tabpanel" aria-labelledby="tab-frontend">
                         <div class="tech-grid">
                             <div class="tech-item">
                                 <div class="tech-icon"><img src="./image/icon/html5-original.svg" alt="HTML5"
                                         loading="lazy"></div>
-                                <h4>HTML5</h4>
+                                <h3>HTML5</h3>
                                 <p>Семантическая вёрстка</p>
                             </div>
                             <div class="tech-item">
                                 <div class="tech-icon"><img src="./image/icon/css3-original.svg" alt="CSS3"
                                         loading="lazy"></div>
-                                <h4>CSS3</h4>
+                                <h3>CSS3</h3>
                                 <p>Адаптивный дизайн</p>
                             </div>
                             <div class="tech-item">
                                 <div class="tech-icon"><img src="./image/icon/tailwindcss-original.svg"
                                         alt="Tailwind CSS" loading="lazy"></div>
-                                <h4>Tailwind CSS</h4>
+                                <h3>Tailwind CSS</h3>
                                 <p>CSS-фреймворк</p>
                             </div>
                             <div class="tech-item">
                                 <div class="tech-icon"><img src="./image/icon/bootstrap-original.svg" alt="Bootstrap"
                                         loading="lazy"></div>
-                                <h4>Bootstrap</h4>
+                                <h3>Bootstrap</h3>
                                 <p>CSS-библиотека</p>
                             </div>
                             <div class="tech-item">
                                 <div class="tech-icon"><img src="./image/icon/less-plain-wordmark.svg" alt="LESS"
                                         loading="lazy"></div>
-                                <h4>LESS</h4>
+                                <h3>LESS</h3>
                                 <p>CSS препроцессор</p>
                             </div>
                             <div class="tech-item">
                                 <div class="tech-icon"><img src="./image/icon/sass-original.svg" alt="SASS"
                                         loading="lazy"></div>
-                                <h4>SASS</h4>
+                                <h3>SASS</h3>
                                 <p>CSS препроцессор</p>
                             </div>
                             <div class="tech-item">
                                 <div class="tech-icon"><img src="./image/icon/scss.webp" alt="SCSS" loading="lazy">
                                 </div>
-                                <h4>SCSS</h4>
+                                <h3>SCSS</h3>
                                 <p>CSS препроцессор</p>
                             </div>
                             <div class="tech-item">
                                 <div class="tech-icon"><img src="./image/icon/javascript-original.svg" alt="JavaScript"
                                         loading="lazy"></div>
-                                <h4>JavaScript</h4>
+                                <h3>JavaScript</h3>
                                 <p>ES6+, автоматизация, скрипты, интерактивность</p>
                             </div>
                             <div class="tech-item">
                                 <div class="tech-icon"><img src="./image/icon/jquery-original.svg" alt="jQuery"
                                         loading="lazy"></div>
-                                <h4>jQuery</h4>
+                                <h3>jQuery</h3>
                                 <p>Скрипты, автоматизация, интерактивность</p>
                             </div>
                             <div class="tech-item">
                                 <div class="tech-icon"><img src="./image/icon/typescript-original.svg" alt="TypeScript"
                                         loading="lazy"></div>
-                                <h4>TypeScript</h4>
+                                <h3>TypeScript</h3>
                                 <p>Frontend / API</p>
                             </div>
                             <div class="tech-item">
                                 <div class="tech-icon"><img src="./image/icon/react-original-wordmark.svg" alt="React"
                                         loading="lazy"></div>
-                                <h4>React</h4>
+                                <h3>React</h3>
                                 <p>Frontend / SPA</p>
                             </div>
                             <div class="tech-item">
                                 <div class="tech-icon"><img src="./image/icon/redux-original.svg" alt="Redux"
                                         loading="lazy"></div>
-                                <h4>Redux</h4>
+                                <h3>Redux</h3>
                                 <p>Управление состоянием приложения</p>
                             </div>
                             <div class="tech-item">
                                 <div class="tech-icon"><img src="./image/icon/vuejs-original.svg" alt="Vue.js"
                                         loading="lazy"></div>
-                                <h4>Vue.js</h4>
+                                <h3>Vue.js</h3>
                                 <p>Frontend / SPA</p>
                             </div>
                             <div class="tech-item">
                                 <div class="tech-icon"><img src="./image/icon/vuex.png" alt="Vuex" loading="lazy"></div>
-                                <h4>Vuex</h4>
+                                <h3>Vuex</h3>
                                 <p>Управление состоянием приложения</p>
                             </div>
                             <div class="tech-item">
                                 <div class="tech-icon"><img src="./image/icon/backbonejs-original.svg" alt="Backbone.js"
                                         loading="lazy"></div>
-                                <h4>Backbone.js</h4>
+                                <h3>Backbone.js</h3>
                                 <p>Frontend</p>
                             </div>
                         </div>
                     </div>
 
                     <!-- BACKEND -->
-                    <div class="tab-content" id="backend">
+                    <div class="tab-content" id="backend" role="tabpanel" aria-labelledby="tab-backend">
                         <div class="tech-grid">
                             <div class="tech-item">
                                 <div class="tech-icon"><img src="./image/icon/php-original.svg" alt="PHP"
                                         loading="lazy"></div>
-                                <h4>PHP</h4>
+                                <h3>PHP</h3>
                                 <p>Backend, плагины, скрипты</p>
                             </div>
                             <div class="tech-item">
                                 <div class="tech-icon"><img src="./image/icon/python-original.svg" alt="Python"
                                         loading="lazy"></div>
-                                <h4>Python</h4>
+                                <h3>Python</h3>
                                 <p>Backend / скрипты / боты / анализ данных / автоматизация</p>
                             </div>
                             <div class="tech-item">
                                 <div class="tech-icon"><img src="./image/icon/ruby-original.svg" alt="Ruby"
                                         loading="lazy"></div>
-                                <h4>Ruby</h4>
+                                <h3>Ruby</h3>
                                 <p>Backend</p>
                             </div>
                             <div class="tech-item">
                                 <div class="tech-icon"><img src="./image/icon/csharp-original.svg" alt="C#"
                                         loading="lazy"></div>
-                                <h4>C#</h4>
+                                <h3>C#</h3>
                                 <p>Backend</p>
                             </div>
                             <div class="tech-item">
                                 <div class="tech-icon"><img src="./image/icon/laravel-original.svg" alt="Laravel"
                                         loading="lazy"></div>
-                                <h4>Laravel</h4>
+                                <h3>Laravel</h3>
                                 <p>Full-stack / PHP Framework</p>
                             </div>
                             <div class="tech-item">
                                 <div class="tech-icon"><img src="./image/icon/yii-original.svg" alt="Yii"
                                         loading="lazy"></div>
-                                <h4>Yii</h4>
+                                <h3>Yii</h3>
                                 <p>Full-stack / PHP Framework</p>
                             </div>
                             <div class="tech-item">
                                 <div class="tech-icon"><img src="./image/icon/nodejs-original.svg" alt="Node.js"
                                         loading="lazy"></div>
-                                <h4>Node.js</h4>
+                                <h3>Node.js</h3>
                                 <p>Backend / Scripts</p>
                             </div>
                             <div class="tech-item">
                                 <div class="tech-icon"><img src="./image/icon/nextjs-original.svg" alt="Next.js"
                                         loading="lazy"></div>
-                                <h4>Next.js</h4>
+                                <h3>Next.js</h3>
                                 <p>Full-stack / React</p>
                             </div>
                             <div class="tech-item">
                                 <div class="tech-icon"><img src="./image/icon/django-plain.svg" alt="Django"
                                         loading="lazy"></div>
-                                <h4>Django</h4>
+                                <h3>Django</h3>
                                 <p>Full-stack / Python Framework</p>
                             </div>
                             <div class="tech-item">
                                 <div class="tech-icon"><img src="./image/icon/flask-original.svg" alt="Flask"
                                         loading="lazy"></div>
-                                <h4>Flask</h4>
+                                <h3>Flask</h3>
                                 <p>Full-stack / Python Framework</p>
                             </div>
                         </div>
                     </div>
 
                     <!-- БАЗЫ ДАННЫХ -->
-                    <div class="tab-content" id="database">
+                    <div class="tab-content" id="database" role="tabpanel" aria-labelledby="tab-database">
                         <div class="tech-grid">
                             <div class="tech-item">
                                 <div class="tech-icon"><img src="./image/icon/postgresql-original.svg" alt="PostgreSQL"
                                         loading="lazy"></div>
-                                <h4>PostgreSQL</h4>
+                                <h3>PostgreSQL</h3>
                                 <p>Объектно-реляционная БД</p>
                             </div>
                             <div class="tech-item">
                                 <div class="tech-icon"><img src="./image/icon/mysql-original-wordmark.svg" alt="MySQL"
                                         loading="lazy"></div>
-                                <h4>MySQL</h4>
+                                <h3>MySQL</h3>
                                 <p>Реляционная БД</p>
                             </div>
                             <div class="tech-item">
                                 <div class="tech-icon"><img src="./image/icon/mariadb-original-wordmark.svg"
                                         alt="MariaDB" loading="lazy"></div>
-                                <h4>MariaDB</h4>
+                                <h3>MariaDB</h3>
                                 <p>Реляционная БД</p>
                             </div>
                             <div class="tech-item">
                                 <div class="tech-icon"><img src="./image/icon/microsoft-sql-server.svg"
                                         alt="MSSQLServer" loading="lazy"></div>
-                                <h4>MSSQLServer</h4>
+                                <h3>MSSQLServer</h3>
                                 <p>Реляционная БД</p>
                             </div>
                             <div class="tech-item">
                                 <div class="tech-icon"><img src="./image/icon/mongodb-original.svg" alt="MongoDB"
                                         loading="lazy"></div>
-                                <h4>MongoDB</h4>
+                                <h3>MongoDB</h3>
                                 <p>NoSQL / Документо-ориентированная</p>
                             </div>
                             <div class="tech-item">
                                 <div class="tech-icon"><img src="./image/icon/redis-original.svg" alt="Redis"
                                         loading="lazy"></div>
-                                <h4>Redis</h4>
+                                <h3>Redis</h3>
                                 <p>In-memory / Кэширование</p>
                             </div>
                             <div class="tech-item">
                                 <div class="tech-icon"><img src="./image/icon/cassandra-original.svg" alt="Cassandra"
                                         loading="lazy"></div>
-                                <h4>Cassandra</h4>
+                                <h3>Cassandra</h3>
                                 <p>СУБД / NoSQL-система</p>
                             </div>
                         </div>
                     </div>
 
                     <!-- CMS / Движки / Конструкторы -->
-                    <div class="tab-content" id="cms">
+                    <div class="tab-content" id="cms" role="tabpanel" aria-labelledby="tab-cms">
                         <div class="tech-grid">
                             <div class="tech-item">
                                 <div class="tech-icon"><img src="./image/icon/wordpress-original.svg" alt="WordPress"
                                         loading="lazy"></div>
-                                <h4>WordPress</h4>
+                                <h3>WordPress</h3>
                                 <p>CMS / Блоги / Магазины</p>
                             </div>
                             <div class="tech-item">
                                 <div class="tech-icon"><img src="./image/icon/woocommerce-original.svg"
                                         alt="WooCommerce" loading="lazy"></div>
-                                <h4>WooCommerce</h4>
+                                <h3>WooCommerce</h3>
                                 <p>Инструмент в электронной коммерции</p>
                             </div>
                             <div class="tech-item">
                                 <div class="tech-icon"><img src="./image/icon/1c_bitrix.png" alt="1С-Битрикс"
                                         loading="lazy"></div>
-                                <h4>1С-Битрикс</h4>
+                                <h3>1С-Битрикс</h3>
                                 <p>CMS / Блоги / Магазины</p>
                             </div>
                             <div class="tech-item">
                                 <div class="tech-icon"><img src="./image/icon/umi-cms.png" alt="UMI.CMS" loading="lazy">
                                 </div>
-                                <h4>UMI.CMS</h4>
+                                <h3>UMI.CMS</h3>
                                 <p>CMS / Блоги / Магазины</p>
                             </div>
                             <div class="tech-item">
                                 <div class="tech-icon"><img src="./image/icon/OcteberCMS.png" alt="OctoberCMS"
                                         loading="lazy"></div>
-                                <h4>OctoberCMS</h4>
+                                <h3>OctoberCMS</h3>
                                 <p>CMS / Блоги / Магазины</p>
                             </div>
                             <div class="tech-item">
                                 <div class="tech-icon"><img src="./image/icon/Host_CMS.png" alt="HostCMS"
                                         loading="lazy"></div>
-                                <h4>HostCMS</h4>
+                                <h3>HostCMS</h3>
                                 <p>CMS / Блоги / Магазины</p>
                             </div>
                             <div class="tech-item">
                                 <div class="tech-icon"><img src="./image/icon/Netcat_logo.png" alt="NetCat CMS"
                                         loading="lazy"></div>
-                                <h4>NetCat CMS</h4>
+                                <h3>NetCat CMS</h3>
                                 <p>CMS / Блоги / Магазины</p>
                             </div>
                             <div class="tech-item">
                                 <div class="tech-icon"><img src="./image/icon/drupal-original.svg" alt="Drupal"
                                         loading="lazy"></div>
-                                <h4>Drupal</h4>
+                                <h3>Drupal</h3>
                                 <p>Enterprise CMS</p>
                             </div>
                             <div class="tech-item">
                                 <div class="tech-icon"><img src="./image/icon/joomla.png" alt="Joomla" loading="lazy">
                                 </div>
-                                <h4>Joomla</h4>
+                                <h3>Joomla</h3>
                                 <p>CMS / Портал</p>
                             </div>
                             <div class="tech-item">
                                 <div class="tech-icon"><img src="./image/icon/opencart.svg" alt="OpenCart"
                                         loading="lazy"></div>
-                                <h4>OpenCart</h4>
+                                <h3>OpenCart</h3>
                                 <p>E-commerce платформа</p>
                             </div>
                             <div class="tech-item">
                                 <div class="tech-icon"><img src="./image/icon/magento-line-wordmark.svg" alt="Magento"
                                         loading="lazy"></div>
-                                <h4>Magento</h4>
+                                <h3>Magento</h3>
                                 <p>E-commerce платформа</p>
                             </div>
                             <div class="tech-item">
                                 <div class="tech-icon"><img src="./image/icon/modx-original.svg" alt="Modx"
                                         loading="lazy"></div>
-                                <h4>Modx</h4>
+                                <h3>Modx</h3>
                                 <p>CMF / Конструктор сайтов</p>
                             </div>
                             <div class="tech-item">
                                 <div class="tech-icon"><img src="./image/icon/PhpBB.png" alt="phpBB" loading="lazy">
                                 </div>
-                                <h4>phpBB</h4>
+                                <h3>phpBB</h3>
                                 <p>Конструктор веб-форум</p>
                             </div>
                             <div class="tech-item">
                                 <div class="tech-icon"><img src="./image/icon/tilda.png" alt="Tilda" loading="lazy">
                                 </div>
-                                <h4>Tilda</h4>
+                                <h3>Tilda</h3>
                                 <p>Конструктор веб-форум</p>
                             </div>
                         </div>
                     </div>
 
                     <!-- 1C-РЕШЕНИЯ -->
-                    <div class="tab-content" id="onec">
+                    <div class="tab-content" id="onec" role="tabpanel" aria-labelledby="tab-onec">
                         <div class="tech-grid">
                             <div class="tech-item">
                                 <div class="tech-icon"><img src="./image/icon/1c.png" alt="1C" loading="lazy"></div>
-                                <h4>1C</h4>
+                                <h3>1C</h3>
                                 <p>Настройка предприятий и конфигураций / программирование модулей</p>
                             </div>
                             <div class="tech-item">
                                 <div class="tech-icon"><img src="./image/icon/1c_bitrix.png" alt="1С-Битрикс"
                                         loading="lazy"></div>
-                                <h4>1С-Битрикс</h4>
+                                <h3>1С-Битрикс</h3>
                                 <p>CMS / Блоги / Магазины</p>
                             </div>
                             <div class="tech-item">
                                 <div class="tech-icon"><img src="./image/icon/1cfresh.png" alt="1C-Fresh"
                                         loading="lazy"></div>
-                                <h4>1C-Fresh</h4>
+                                <h3>1C-Fresh</h3>
                                 <p>Облако хранения</p>
                             </div>
                             <div class="tech-item">
                                 <div class="tech-icon"><img src="./image/icon/Bitrix24.png" alt="Битрикс24"
                                         loading="lazy"></div>
-                                <h4>Битрикс24</h4>
+                                <h3>Битрикс24</h3>
                                 <p>CRM</p>
                             </div>
                         </div>
@@ -483,30 +520,68 @@
             <div class="container">
                 <div class="reveal">
                     <h2 class="section-title">Наши услуги</h2>
-                    <p class="section-sub">Современные области спектра решений для вашего бизнеса</p>
+                    <p class="section-sub">Полный спектр решений для бизнеса: от первого прототипа до поддержки
+                        работающего продукта</p>
                 </div>
                 <div class="services-grid">
                     <div class="service-card reveal">
-                        <div class="service-icon"><i class="fas fa-globe"></i></div>
+                        <div class="service-icon"><i class="fas fa-globe" aria-hidden="true"></i></div>
                         <h3>Web-разработка</h3>
-                        <p>Сайты, SPA, CMS-решения, CRM-порталы с высокой производительностью и адаптивным дизайном</p>
+                        <p>Сайты, SPA, CMS-решения и CRM-порталы с высокой производительностью и адаптивным дизайном.</p>
+                        <div class="service-price"><span>от 25 000 ₽</span><small>за проект</small></div>
+                        <ul class="service-points">
+                            <li>Корпоративные сайты и лендинги</li>
+                            <li>Интернет-магазины и каталоги</li>
+                            <li>Веб-порталы и SPA-приложения</li>
+                        </ul>
+                        <a href="#contact" class="service-link">Обсудить задачу <i class="fas fa-arrow-right"
+                                aria-hidden="true"></i></a>
                     </div>
                     <div class="service-card reveal">
-                        <div class="service-icon"><i class="fa-solid fa-desktop"></i></div>
+                        <div class="service-icon"><i class="fa-solid fa-desktop" aria-hidden="true"></i></div>
                         <h3>Программное обеспечение</h3>
-                        <p>Настройка решений на базе 1С и разработка модулей под соответствующие задачи, разработка
-                            Desktop-программ и реализация различного ПО</p>
+                        <p>Настройка решений на базе 1С, разработка модулей под задачи бизнеса и Desktop-программ.</p>
+                        <div class="service-price"><span>от 3 000 ₽</span><small>за час</small></div>
+                        <ul class="service-points">
+                            <li>Настройка и доработка 1С</li>
+                            <li>Модули и интеграции под задачи</li>
+                            <li>Desktop-программы и сервисы</li>
+                        </ul>
+                        <a href="#contact" class="service-link">Обсудить задачу <i class="fas fa-arrow-right"
+                                aria-hidden="true"></i></a>
                     </div>
                     <div class="service-card reveal">
-                        <div class="service-icon"><i class="fas fa-cloud-upload-alt"></i></div>
+                        <div class="service-icon"><i class="fas fa-cloud-upload-alt" aria-hidden="true"></i></div>
                         <h3>Облачные решения</h3>
-                        <p>Организация и настройка областей временного хранения</p>
+                        <p>Организация и настройка облачного хранения, резервного копирования и совместной работы.</p>
+                        <div class="service-price"><span>от 8 000 ₽</span><small>за проект</small></div>
+                        <ul class="service-points">
+                            <li>Хранение и резервные копии</li>
+                            <li>Настройка доступов и безопасности</li>
+                            <li>Миграция без простоев</li>
+                        </ul>
+                        <a href="#contact" class="service-link">Обсудить задачу <i class="fas fa-arrow-right"
+                                aria-hidden="true"></i></a>
                     </div>
                     <div class="service-card reveal">
-                        <div class="service-icon"><i class="fas fa-brain"></i></div>
-                        <h3>Продижение</h3>
-                        <p>Социальные-медиа продвижения, аналитика.</p>
+                        <div class="service-icon"><i class="fas fa-chart-line" aria-hidden="true"></i></div>
+                        <h3>Продвижение</h3>
+                        <p>Продвижение в социальных сетях, аналитика эффективности и работа с входящими обращениями.</p>
+                        <div class="service-price"><span>от 15 000 ₽</span><small>за месяц</small></div>
+                        <ul class="service-points">
+                            <li>Социальные сети и контент</li>
+                            <li>Аналитика и отчётность</li>
+                            <li>Реклама и лидогенерация</li>
+                        </ul>
+                        <a href="#contact" class="service-link">Обсудить задачу <i class="fas fa-arrow-right"
+                                aria-hidden="true"></i></a>
                     </div>
+                </div>
+                <div class="portfolio-actions reveal">
+                    <a href="./prices.html" class="btn btn-outline">Все цены на услуги <i class="fas fa-arrow-right"
+                            aria-hidden="true"></i></a>
+                    <a href="./payment.html" class="btn btn-outline">Оплатить онлайн <i class="fas fa-credit-card"
+                            aria-hidden="true"></i></a>
                 </div>
             </div>
         </section>
@@ -515,21 +590,35 @@
             <div class="container">
                 <div class="reveal">
                     <h2 class="section-title">Наше портфолио</h2>
-                    <p class="section-sub">Реальные проекты, которые меняют рынок — переходите и изучайте</p>
+                    <p class="section-sub">Реальные проекты, которые уже работают и приносят результат. Нажмите на
+                        карточку, чтобы открыть сайт.</p>
                 </div>
                 <div class="portfolio-grid" id="portfolioGrid"></div>
+                <div class="portfolio-cta reveal">
+                    <div>
+                        <h3>Хотите такой же результат?</h3>
+                        <p>Обсудим задачу, оценим сроки и стоимость. Стартовые цены — в разделе «Цены».</p>
+                    </div>
+                    <div class="portfolio-cta-actions">
+                        <a href="#contact" class="btn btn-primary">Обсудить проект <i class="fas fa-arrow-right"
+                                aria-hidden="true"></i></a>
+                        <a href="./projects.html" class="btn btn-outline">Свои решения и плагины <i
+                                class="fas fa-arrow-right" aria-hidden="true"></i></a>
+                    </div>
+                </div>
             </div>
         </section>
 
         <section id="partners" class="partners">
             <div class="reveal">
-                <h2 class="section-title">Клиенты и Партнёры</h2>
+                <h2 class="section-title">Партнёры</h2>
+                <p class="section-sub">Работаем с компаниями и организациями, которым важны надёжность и результат</p>
             </div>
 
-            <div id="partnersCarousel" class="carousel slide partners-carousel" data-bs-ride="carousel" data-bs-interval="0" data-bs-touch="true" data-bs-pause="false">
-                
+            <div id="partnersCarousel" class="carousel slide partners-carousel" data-bs-touch="true"
+                aria-label="Логотипы партнёров">
                 <div class="carousel-inner">
-                    <!-- Слайд 1 -->
+
                     <div class="carousel-item active">
                         <div class="partners-track">
                             <div class="partner-logo"><img src="./image/icon/1cfresh.png" alt="1C-Fresh" loading="lazy"></div>
@@ -541,7 +630,7 @@
                             <div class="partner-logo"><img src="./image/partners/myBisnes.png" alt="Мой бизнес" loading="lazy"></div>
                         </div>
                     </div>
-                    <!-- Слайд 2 (для бесшовной прокрутки — те же логотипы) -->
+
                     <div class="carousel-item">
                         <div class="partners-track">
                             <div class="partner-logo"><img src="./image/icon/1cfresh.png" alt="1C-Fresh" loading="lazy"></div>
@@ -555,7 +644,6 @@
                     </div>
                 </div>
 
-                <!-- Кнопки управления -->
                 <div class="partners-controls">
                     <button class="partners-btn" type="button" data-bs-target="#partnersCarousel" data-bs-slide="prev" aria-label="Назад">
                         <i class="fas fa-chevron-left"></i>
@@ -571,61 +659,87 @@
             <div class="container">
                 <div class="reveal">
                     <h2 class="section-title">Свяжитесь с нами</h2>
-                    <p class="section-sub">Готовы воплотить вашу идею в жизнь? Напишите или позвоните.</p>
+                    <p class="section-sub">Готовы воплотить вашу идею в жизнь? Напишите или позвоните — обсудим задачу и
+                        предложим решение.</p>
                 </div>
                 <div class="contact-flex">
                     <div class="contact-info reveal">
                         <h3>ООО «Цифровые решения»</h3>
                         <p>Инновационный ИТ-партнёр для бизнеса любого масштаба.</p>
                         <div class="contact-details">
-                            <p><i class="fas fa-map-marker-alt"></i> <a href="https://yandex.ru/maps/-/CPfwBBNd"
-                                    target="_blank">г. Абакан, ул. Вяткина, 39, 3 этаж, 310 офис</a></p>
-                            <p><i class="fas fa-phone-alt"></i> <a href="tel:83912248158">+7 (3902) 24-81-58</a></p>
-                            <p><i class="fas fa-envelope"></i> <a href="mailto:e@digital19.ru">e@digital19.ru</a></p>
+                            <p><i class="fas fa-map-marker-alt" aria-hidden="true"></i> <a
+                                    href="https://yandex.ru/maps/-/CPfwBBNd" target="_blank"
+                                    rel="noopener noreferrer">г. Абакан, ул. Вяткина, 39, 3 этаж, 310 офис</a></p>
+                            <p><i class="fas fa-phone-alt" aria-hidden="true"></i> <a href="tel:+73902248158">+7 (3902)
+                                    24-81-58</a></p>
+                            <p><i class="fas fa-mobile-alt" aria-hidden="true"></i> <a href="tel:+79969330023">+7 (996)
+                                    933-00-23</a></p>
+                            <p><i class="fas fa-envelope" aria-hidden="true"></i> <a
+                                    href="mailto:hello@ooocr.ru">hello@ooocr.ru</a></p>
+                            <p><i class="fas fa-envelope-open-text" aria-hidden="true"></i> <a
+                                    href="mailto:e@digital19.ru">e@digital19.ru</a></p>
+                        </div>
+                        <div class="contact-note">
+                            <i class="fas fa-clock" aria-hidden="true"></i>
+                            <span>Пн–Пт с 9:00 до 18:00. Сообщения из формы читаем и в нерабочее время.</span>
+                        </div>
+                        <div class="contact-note">
+                            <i class="fas fa-file-signature" aria-hidden="true"></i>
+                            <span><a href="./requisites.html">Реквизиты компании</a> · <a href="./offer.html">Договор-оферта</a> · <a href="./prices.html">Цены</a> · <a href="./payment.html">Оплата</a></span>
                         </div>
                         <div class="social-links">
-                            <a href="https://t.me/ooocrbot" aria-label="Telegram" target="_blank"><i
-                                    class="fab fa-telegram-plane"></i></a>
-                            <!-- <a href="https://github.com/LLC-Digital-Solutions" aria-label="GitHub" target="_blank"><i class="fab fa-github"></i></a> -->
-                            <a href="https://vk.com/ooocr" aria-label="VK" target="_blank"><i class="fab fa-vk"></i></a>
-                            <a href="https://max.ru/id1903029041_biz" aria-label="MAX" target="_blank"><img
-                                    class="icon-social-link" src="./image/icon/MAX.png" alt="MAX" srcset=""></a>
+                            <a href="https://t.me/ooocrbot" aria-label="Telegram" target="_blank"
+                                rel="noopener noreferrer"><i class="fab fa-telegram-plane" aria-hidden="true"></i></a>
+                            <a href="https://vk.com/ooocr" aria-label="ВКонтакте" target="_blank"
+                                rel="noopener noreferrer"><i class="fab fa-vk" aria-hidden="true"></i></a>
+                            <a href="https://max.ru/id1903029041_biz" aria-label="MAX" target="_blank"
+                                rel="noopener noreferrer"><img class="icon-social-link" src="./image/icon/MAX.png"
+                                    alt="MAX" width="25" height="25"></a>
                         </div>
                     </div>
                     <div class="contact-form reveal">
-                        <form id="contactForm">
-                            <div class="input-group">
-                                <input type="text" id="userName" name="name" placeholder="Ваше имя" required>
+                        <form id="contactForm" novalidate>
+                            <div class="form-row">
+                                <div class="input-group">
+                                    <label class="form-label" for="userName">Ваше имя</label>
+                                    <input type="text" id="userName" name="name" placeholder="Как к вам обращаться"
+                                        autocomplete="name" minlength="2" required>
+                                </div>
+                                <div class="input-group">
+                                    <label class="form-label" for="userEmail">E-mail</label>
+                                    <input type="email" id="userEmail" name="email" placeholder="Ваша почта"
+                                        autocomplete="email" inputmode="email" required>
+                                </div>
                             </div>
                             <div class="input-group">
-                                <input type="email" id="userEmail" name="email" placeholder="Email" required>
-                            </div>
-                            <div class="input-group">
-                                <textarea id="userMessage" name="message" rows="4"
-                                    placeholder="Опишите проект или задайте вопрос" required></textarea>
+                                <label class="form-label" for="userMessage">Задача или вопрос</label>
+                                <textarea id="userMessage" name="message" rows="5"
+                                    placeholder="Коротко опишите проект, сроки и что уже есть. Или интересующей вас вопрос по услугам."
+                                    minlength="10" required></textarea>
                             </div>
 
                             <div class="checkbox-group">
                                 <label class="checkbox-label">
-                                    <input type="checkbox" id="privacyConsent" required>
-                                    <span class="checkmark"></span>
+                                    <input type="checkbox" id="privacyConsent" name="consent" required>
+                                    <span class="checkmark" aria-hidden="true"></span>
                                     <span class="checkbox-text">
                                         Я ознакомлен(а) с
-                                        <a href="./privacy.html" target="_blank">Политикой обработки персональных
-                                            данных</a>
+                                        <a href="./privacy.html" target="_blank" rel="noopener">Политикой обработки
+                                            персональных данных</a>
+                                        и <a href="./offer.html" target="_blank" rel="noopener">Договором-офертой</a>
                                         и даю согласие на обработку моих данных, включая данные, собираемые с
-                                        использованием
-                                        cookie и аналитических сервисов.
+                                        использованием cookie и аналитических сервисов.
                                     </span>
                                 </label>
                             </div>
 
-                            <button type="submit" id="submitBtn" class="btn-primary btn-pulse"
-                                style="background:#2d89d4; border:none;">
-                                Отправить запрос →
+                            <button type="submit" id="submitBtn">
+                                Отправить запрос <i class="fas fa-paper-plane" aria-hidden="true"></i>
                             </button>
+                            <p id="formMessage" class="form-status" role="status" aria-live="polite"></p>
+                            <p class="form-note">Нажимая кнопку, вы подтверждаете согласие на обработку персональных
+                                данных. Поля обязательны для заполнения.</p>
                         </form>
-                        <p id="formMessage" style="margin-top: 16px; font-size:0.85rem;"></p>
                     </div>
                 </div>
             </div>
@@ -633,40 +747,62 @@
     </main>
 
     <section class="privacy-block">
-        <div class="container privacy-block-liner">
-            <a class="personal-link-privacy" href="./privacy-personal.html">Использования Cookie-файлов на сайте</a><br>
-            <a class="personal-link-privacy" href="./privacy.html">Политика обработки персональных данных</a><br>
-            <a class="personal-link-privacy" href="./privacy-processing.html">Согласие на обработку персональных
-                данных</a>
+        <div class="container">
+            <nav class="privacy-block-liner" aria-label="Документы и информация">
+                <a href="./privacy-personal.html">Использование cookie-файлов</a>
+                <a href="./privacy.html">Политика обработки персональных данных</a>
+                <a href="./privacy-processing.html">Согласие на обработку персональных данных</a>
+                <a href="./offer.html">Договор-оферта на услуги</a>
+                <a href="./requisites.html">Реквизиты и контакты</a>
+                <a href="./prices.html">Цены на услуги</a>
+                <a href="./payment.html">Оплата услуг</a>
+            </nav>
         </div>
     </section>
 
     <footer>
         <div class="container">
+            <nav class="footer-nav" aria-label="Навигация в подвале">
+                <a href="#home">Главная</a>
+                <a href="#tech">Технологии</a>
+                <a href="#services">Услуги</a>
+                <a href="./prices.html">Цены</a>
+                <a href="#portfolio">Портфолио</a>
+                <a href="#partners">Партнёры</a>
+                <a href="./payment.html">Оплата</a>
+                <a href="./offer.html">Договор-оферта</a>
+                <a href="./requisites.html">Реквизиты</a>
+                <a href="#contact">Контакты</a>
+            </nav>
             <div class="footer-logo">
-                <img class="logo-title" src="./image/logo/logoBulbBrain.png" alt="Цифровые Решения">
+                <img class="logo-title" src="./image/logo/logoBulbBrain.png" alt="" width="60" height="60">
             </div>
-            <p>
+            <div class="footer-legal">
+                <p><strong>Общество с ограниченной ответственностью «Цифровые Решения»</strong> (ООО «Цифровые
+                    Решения»)</p>
+                <p>Юридический адрес: 655158, Республика Хакасия, г. Черногорск, ул. Моховская, д. 14/2.<br>
+                    Фактический адрес: Республика Хакасия, г. Абакан, ул. Вяткина, д. 39, 3 этаж, офис 310.</p>
+                <p>ИНН 1903029041 · КПП 190301001 · ОГРН 1191901004151</p>
+                <p>Телефон: <a href="tel:+73902248158">+7 (3902) 248-158</a> · Мобильный:
+                    <a href="tel:+79969330023">+7 (996) 933-00-23</a><br>
+                    E-mail: <a href="mailto:hello@ooocr.ru">hello@ooocr.ru</a> ·
+                    <a href="mailto:e@digital19.ru">e@digital19.ru</a></p>
+            </div>
+            <p class="footer-copy">
                 © 2026 ООО «Цифровые Решения» — инновации, разработка и безопасность. Все права защищены.<br>
-                Обращаем Ваше внимание на то, что данный интернет-сайт носит исключительно информационный и
-                ознакомительный характер и ни при каких условиях информационные материалы и цены, размещенные на сайте,
-                не являются публичной офертой, определяемой положениями ст. 437 ГК РФ.
-                <br>ИНН: 1903029041, ОГРН: 1191901004151, Общество с ограниченной ответственностью «Цифровые
-                Решения».
+                Информация и цены на сайте носят ознакомительный характер и не являются публичной офертой, за
+                исключением случаев, прямо предусмотренных <a href="./offer.html">Договором-офертой</a>,
+                определяемой положениями ст. 437 ГК РФ.
             </p>
         </div>
     </footer>
 
-    <script type="importmap">
-    {
-        "imports": {
-            "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
-            "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
-        }
-    }
-    </script>
-    <!-- <script type="module" src="./js/bulb3d.js"></script> -->
+    <button class="back-to-top" id="backToTop" type="button" aria-label="Наверх">
+        <i class="fas fa-arrow-up" aria-hidden="true"></i>
+    </button>
 
+    <script src="./js/atom-bg.js"></script>
+    <script src="./js/bulb3d.js"></script>
     <script src="./js/app.js"></script>
     <script src="./js/loader.js"></script>
     <script src="./js/cookie.js"></script>
@@ -685,7 +821,7 @@
         ym(108477628, 'init', { ssr: true, webvisor: true, clickmap: true, ecommerce: "dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce: true, trackLinks: true });
     </script>
     <noscript>
-        <div><img src="https://mc.yandex.ru/watch/108477628&quot; style=" position:absolute; left:-9999px;" alt="" />
+        <div><img src="https://mc.yandex.ru/watch/108477628" style="position:absolute; left:-9999px;" alt="" />
         </div>
     </noscript>
     <!-- /Yandex.Metrika counter -->

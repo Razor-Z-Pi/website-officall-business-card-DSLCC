@@ -1,517 +1,601 @@
-const portfolioData = [
-    {
-        title: "Интернет-магазин «Строп-Сибирь»",
-        desc: "Высоконагруженный e-commerce с фильтрами. <br> Разработка html, css, js, php, WordPress, Woocommerce",
-        icon: "./image/project/strop.png",
-        link: "https://xn----btbub0agfgbeg3k.xn--p1ai/",
-        external: true
-    },
-    {
-        title: "Сайт Автопрокат-42",
-        desc: "Аренда автомобилей. <br> Разработка html, css, js, php, WordPress, Woocommerce.",
-        icon: "./image/project/autopr.png",
-        link: "https://xn--42-6kcaj2c1aaiktg.xn--p1ai/",
-        external: true
-    },
-    {
-        title: "Сайт БТИ-19",
-        desc: "Оффициальный сайт для ГУП РХ УТИ. <br> Разработка html, css, js, php, WordPress.",
-        icon: "./image/project/bti19.png",
-        link: "https://bti19.ru/",
-        external: true
-    },
-    {
-        title: "Сайт Сервис-центр «Админ»",
-        desc: "Оффициальный сайт для Сервис-центра «Админ». <br> Разработка html, css, js",
-        icon: "./image/project/admin-center.png",
-        link: "https://scadmin.ru/",
-        external: true
-    },
-    {
-        title: "Сайт «Сибиряк»",
-        desc: "Оффициальный сайт для МБУ ДО СШ «Сибиряк». <br> Разработка WordPress",
-        icon: "./image/project/Sibir.png",
-        link: "https://sibiryak19.ru/",
-        external: true
-    },
-    {
-        title: "Сайт «Колосок»",
-        desc: "Оффициальный сайт для детского сайта «Колосок». <br> Разработка WordPress",
-        icon: "./image/project/Colosok.png",
-        link: "https://dou.dskolosok.ru/",
-        external: true
-    },
-    {
-        title: "Сайт «Рябинка»",
-        desc: "Оффициальный сайт для детского сайта «Рябинка». <br> Разработка WordPress",
-        icon: "./image/project/Ribinka.png",
-        link: "https://dsryabinka.ru/",
-        external: true
-    },
-    {
-        title: "Сайт Клиника-Титова.рф",
-        desc: "Оффициальный сайт для медицинской клиники. <br> Разработка WordPress",
-        icon: "./image/project/Medic-Titov.png",
-        link: "https://xn----7sbbh1aaclchxr4cb.xn--p1ai/",
-        external: true
-    },
-];
+(function () {
+    'use strict';
 
-// Данные для Frontend
-const frontendTech = [
-    { icon: "./image/icon/html5-original.svg", name: "HTML5", desc: "Семантическая вёрстка" },
-    { icon: "./image/icon/css3-original.svg", name: "CSS3", desc: "Адаптивный дизайн" },
-    { icon: "./image/icon/tailwindcss-original.svg", name: "Tailwind CSS", desc: "CSS-фреймворк" },
-    { icon: "./image/icon/bootstrap-original.svg", name: "Bootstrap", desc: "CSS-библиотека" },
-    { icon: "./image/icon/less-plain-wordmark.svg", name: "LESS", desc: "CSS препроцессор" },
-    { icon: "./image/icon/sass-original.svg", name: "SASS", desc: "CSS препроцессор" },
-    { icon: "./image/icon/scss.webp", name: "SCSS", desc: "CSS препроцессор" },
-    { icon: "./image/icon/javascript-original.svg", name: "JavaScript", desc: "ES6+, автоматизация, скрипты, интерактивность" },
-    { icon: "./image/icon/jquery-original.svg", name: "jQuery", desc: "Cкрипты, автоматизация, интерактивность" },
-    { icon: "./image/icon/typescript-original.svg", name: "TypeScript", desc: "Frontend / API" },
-    { icon: "./image/icon/react-original-wordmark.svg", name: "React", desc: "Frontend / SPA" },
-    { icon: "./image/icon/redux-original.svg", name: "Redax", desc: "Управления состоянием приложения" },
-    { icon: "./image/icon/vuejs-original.svg", name: "Vue.js", desc: "Frontend / SPA" },
-    { icon: "./image/icon/vuex.png", name: "Vuex", desc: "Управления состоянием приложения" },
-    { icon: "./image/icon/backbonejs-original.svg", name: "Backbone.js", desc: "Frontend" },
-];
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const $ = (selector, scope = document) => scope.querySelector(selector);
+    const $$ = (selector, scope = document) => Array.from(scope.querySelectorAll(selector));
 
-// Данные для Backend
-const backendTech = [
-    { icon: "./image/icon/php-original.svg", name: "PHP", desc: "Backend, плагины, скрипты" },
-    { icon: "./image/icon/python-original.svg", name: "Python", desc: "Backend / скрипты / боты / анализ данных / автоматизация" },
-    { icon: "./image/icon/ruby-original.svg", name: "Ruby", desc: "Backend" },
-    { icon: "./image/icon/csharp-original.svg", name: "C#", desc: "Backend" },
-    { icon: "./image/icon/laravel-original.svg", name: "Laravel", desc: "Full-stack / PHP Framework" },
-    { icon: "./image/icon/yii-original.svg", name: "Yii", desc: "Full-stack / PHP Framework" },
-    { icon: "./image/icon/nodejs-original.svg", name: "Node.js", desc: "Backend / Scripts" },
-    { icon: "./image/icon/nextjs-original.svg", name: "Next.js", desc: "Full-stack / React" },
-    { icon: "./image/icon/django-plain.svg", name: "Django", desc: "Full-stack / Python Framework" },
-    { icon: "./image/icon/flask-original.svg", name: "Flask", desc: "Full-stack / Python Framework" },
+    const portfolioData = [
+        {
+            title: 'Интернет-магазин «Строп-Сибирь»',
+            desc: 'Высоконагруженный e-commerce с фильтрами.',
+            icon: './image/project/strop.png',
+            link: 'https://xn----btbub0agfgbeg3k.xn--p1ai/',
+            tag: 'E-commerce'
+        },
+        {
+            title: 'Сайт «Автопрокат-42»',
+            desc: 'Аренда автомобилей.',
+            icon: './image/project/autopr.png',
+            link: 'https://xn--42-6kcaj2c1aaiktg.xn--p1ai/',
+            tag: 'Аренда автомобилей'
+        },
+        {
+            title: 'Сайт «БТИ-19»',
+            desc: 'Официальный сайт для ГУП РХ УТИ.',
+            icon: './image/project/bti19.png',
+            link: 'https://bti19.ru/',
+            tag: 'Госучреждение'
+        },
+        {
+            title: 'Сайт сервис-центра «Админ»',
+            desc: 'Официальный сайт для сервис-центра «Админ».',
+            icon: './image/project/admin-center.png',
+            link: 'https://scadmin.ru/',
+            tag: 'Сервисный центр'
+        },
+        {
+            title: 'Сайт «Сибиряк»',
+            desc: 'Официальный сайт для МБУ ДО СШ «Сибиряк».',
+            icon: './image/project/Sibir.png',
+            link: 'https://sibiryak19.ru/',
+            tag: 'Спортивная школа'
+        },
+        {
+            title: 'Сайт «Колосок»',
+            desc: 'Официальный сайт для детского сада «Колосок».',
+            icon: './image/project/Colosok.png',
+            link: 'https://dou.dskolosok.ru/',
+            tag: 'Детский сад'
+        },
+        {
+            title: 'Сайт «Рябинка»',
+            desc: 'Официальный сайт для детского сада «Рябинка».',
+            icon: './image/project/Ribinka.png',
+            link: 'https://dsryabinka.ru/',
+            tag: 'Детский сад'
+        },
+        {
+            title: 'Сайт клиники «Титова»',
+            desc: 'Официальный сайт для медицинской клиники.',
+            icon: './image/project/Medic-Titov.png',
+            link: 'https://xn----7sbbh1aaclchxr4cb.xn--p1ai/',
+            tag: 'Медицинская клиника'
+        },
+        {
+            title: 'Сайт «Радиодетали19»',
+            desc: 'Официальный сайт для компании по скупки радиодеталей.',
+            icon: './image/project/radiodetali19.png',
+            link: 'https://www.radiodetali19.ru/',
+            tag: 'Скупка радиодеталей'
+        },
+    ];
 
-];
+    function initNavigation() {
+        const burger = document.getElementById('burgerMenu');
+        const nav = document.getElementById('navLinks');
+        const overlay = document.getElementById('navOverlay');
 
-// Данные для Базы данных
-const databaseTech = [
-    { icon: "./image/icon/postgresql-original.svg", name: "PostgreSQL", desc: "Объектно-реляционная БД" },
-    { icon: "./image/icon/mysql-original-wordmark.svg", name: "MySQL", desc: "Реляционная БД" },
-    { icon: "./image/icon/mariadb-original-wordmark.svg", name: "MariaDB", desc: "Реляционная БД" },
-    { icon: "./image/icon/microsoft-sql-server.svg", name: "MSSQLServer", desc: "Реляционная БД" },
-    { icon: "./image/icon/mongodb-original.svg", name: "MongoDB", desc: "NoSQL / Документо-ориентированная" },
-    { icon: "./image/icon/redis-original.svg", name: "Redis", desc: "In-memory / Кэширование" },
-    { icon: "./image/icon/cassandra-original.svg", name: "Cassandra", desc: "СУБД / NoSQL-система" },
-];
+        if (!nav) return;
 
-// Данные для CMS / Движки / Конструкторы / Сервера
-const cmsTech = [
-    { icon: "./image/icon/wordpress-original.svg", name: "WordPress", desc: "CMS / Блоги / Магазины" },
-    { icon: "./image/icon/woocommerce-original.svg", name: "WooCommerce", desc: "Инструмент в электронной коммерции" },
-    { icon: "./image/icon/1c_bitrix.png", name: "1С-Битрикс", desc: "CMS / Блоги / Магазины" },
-    { icon: "./image/icon/umi-cms.png", name: "UMI.CMS", desc: "CMS / Блоги / Магазины" },
-    { icon: "./image/icon/OcteberCMS.png", name: "OctoberCMS", desc: "CMS / Блоги / Магазины" },
-    { icon: "./image/icon/Host_CMS.png", name: "HostCMS", desc: "CMS / Блоги / Магазины" },
-    { icon: "./image/icon/Netcat_logo.png", name: "NetCat CMS", desc: "CMS / Блоги / Магазины" },
-    { icon: "./image/icon/drupal-original.svg", name: "Drupal", desc: "Enterprise CMS" },
-    { icon: "./image/icon/joomla.png", name: "Joomla", desc: "CMS / Портал" },
-    { icon: "./image/icon/opencart.svg", name: "OpenCart", desc: "E-commerce платформа" },
-    { icon: "./image/icon/magento-line-wordmark.svg", name: "Magento", desc: "E-commerce платформа" },
-    { icon: "./image/icon/modx-original.svg", name: "Modx", desc: "CMF / Конструктор сайтов" },
-    { icon: "./image/icon/PhpBB.png", name: "phpBB", desc: "Конструктор веб-форум" },
-    { icon: "./image/icon/tilda.png", name: "Tilda", desc: "Конструктор сайтов" },
-];
+        function setMenuOpen(isOpen) {
+            nav.classList.toggle('show', isOpen);
+            if (overlay) overlay.classList.toggle('show', isOpen);
+            document.body.classList.toggle('nav-open', isOpen);
 
-const OneCTech = [
-    { icon: "./image/icon/1c.png", name: "1C", desc: "Настройка предприятий и конфигураций / программирование модулей" },
-    { icon: "./image/icon/1c_bitrix.png", name: "1С-Битрикс", desc: "CMS / Блоги / Магазины" },
-    { icon: "./image/icon/1cfresh.png", name: "1C-Fresh", desc: "Облако хранения" },
-    { icon: "./image/icon/Bitrix24.png", name: "Битрикс24", desc: "CRM" },
-];
+            if (burger) {
+                burger.setAttribute('aria-expanded', String(isOpen));
+                burger.setAttribute('aria-label', isOpen ? 'Закрыть меню' : 'Открыть меню');
 
-(function initTechTabs() {
-    const tabBtns = document.querySelectorAll('.tab-btn');
-    const tabContents = document.querySelectorAll('.tab-content');
-
-    if (tabBtns.length === 0) return;
-
-    tabBtns.forEach(btn => {
-        btn.addEventListener('click', () => {
-            const tabId = btn.getAttribute('data-tab');
-            
-            // Убираем активный класс у всех кнопок и контента
-            tabBtns.forEach(b => b.classList.remove('active'));
-            tabContents.forEach(content => content.classList.remove('active'));
-            
-            // Добавляем активный класс текущей кнопке
-            btn.classList.add('active');
-            
-            // Показываем нужный контент
-            const activeContent = document.getElementById(tabId);
-            if (activeContent) {
-                activeContent.classList.add('active');
+                const icon = burger.querySelector('i');
+                if (icon) icon.className = isOpen ? 'fas fa-times' : 'fas fa-bars';
             }
+        }
+
+        if (burger) {
+            burger.addEventListener('click', (event) => {
+                event.stopPropagation();
+                setMenuOpen(!nav.classList.contains('show'));
+            });
+        }
+
+        if (overlay) {
+            overlay.addEventListener('click', () => setMenuOpen(false));
+        }
+
+        nav.addEventListener('click', (event) => {
+            if (event.target.closest('a')) setMenuOpen(false);
         });
-    });
-})();
 
-const portfolioGrid = document.getElementById('portfolioGrid');
-function buildPortfolio() {
-    portfolioGrid.innerHTML = '';
-    portfolioData.forEach(project => {
-        const card = document.createElement('div');
-        card.className = 'portfolio-item reveal';
-        card.innerHTML = `
-        <div class="portfolio-img">
-          <img width='500px' heigth='500px' src="${project.icon}"></img>
-        </div>
-        <div class="portfolio-info">
-          <h3>${project.title}</h3>
-          <p>${project.desc}</p>
-          <a href="${project.link}" target="_blank" class="project-link">
-            Посмотреть проект <i class="fas fa-arrow-right"></i>
-          </a>
-        </div>
-      `;
-        portfolioGrid.appendChild(card);
-    });
-}
-buildPortfolio();
+        document.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape') setMenuOpen(false);
+        });
 
-const burger = document.getElementById('burgerMenu');
-const navLinksEl = document.getElementById('navLinks');
-// Полноэкранное меню
-(function() {
-    const burger = document.getElementById('burgerMenu');
-    const nav = document.getElementById('navLinks');
-    const overlay = document.getElementById('navOverlay');
-    if (!burger || !nav) return;
+        const desktopQuery = window.matchMedia('(min-width: 1200px)');
+        const closeOnDesktop = (event) => {
+            if (event.matches) setMenuOpen(false);
+        };
 
-    function openMenu() {
-        nav.classList.add('show');
-        if (overlay) overlay.style.display = 'block';
-        burger.innerHTML = '<i class="fas fa-times"></i>';
-        document.body.style.overflow = 'hidden';
-    }
-    function closeMenu() {
-        nav.classList.remove('show');
-        if (overlay) overlay.style.display = 'none';
-        burger.innerHTML = '<i class="fas fa-bars"></i>';
-        document.body.style.overflow = '';
-    }
-    burger.onclick = (e) => {
-        e.stopPropagation();
-        if (nav.classList.contains('show')) closeMenu();
-        else openMenu();
-    };
-    if (overlay) overlay.onclick = closeMenu;
-    nav.querySelectorAll('a').forEach(link => link.onclick = closeMenu);
-    window.onresize = () => { if (window.innerWidth > 880) closeMenu(); };
-})();
-
-const navLinksA = document.querySelectorAll('.nav-link');
-navLinksA.forEach(link => {
-    link.addEventListener('click', (e) => {
-        navLinksEl.classList.remove('show');
-        navLinksA.forEach(l => l.classList.remove('active'));
-        link.classList.add('active');
-    });
-});
-
-// Скролл
-const sections = document.querySelectorAll('section');
-const observerOptions = { threshold: 0.2, rootMargin: "0px 0px -50px 0px" };
-const revealElements = document.querySelectorAll('.reveal');
-const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-        if (entry.isIntersecting) {
-            entry.target.classList.add('active');
+        if (desktopQuery.addEventListener) {
+            desktopQuery.addEventListener('change', closeOnDesktop);
+        } else if (desktopQuery.addListener) {
+            desktopQuery.addListener(closeOnDesktop);
         }
-    });
-}, observerOptions);
-revealElements.forEach(el => observer.observe(el));
 
-window.addEventListener('scroll', () => {
-    let current = "";
-    sections.forEach(section => {
-        const sectionTop = section.offsetTop - 120;
-        if (scrollY >= sectionTop) {
-            current = section.getAttribute('id');
-        }
-    });
-    navLinksA.forEach(link => {
-        link.classList.remove('active');
-        if (link.getAttribute('href') === `#${current}`) {
-            link.classList.add('active');
-        }
-    });
-});
-
-(function initContactForm() {
-    const form = document.getElementById('contactForm');
-    const formMsg = document.getElementById('formMessage');
-    const submitBtn = document.getElementById('submitBtn');
-    const privacyCheckbox = document.getElementById('privacyConsent');
-
-    if (!form) return;
-
-    function showMessage(text, isError = false) {
-        formMsg.innerHTML = `<span style="color: ${isError ? '#ff6b6b' : '#2DD4BF'};">${text}</span>`;
-        setTimeout(() => {
-            if (formMsg.innerHTML) formMsg.innerHTML = '';
-        }, 5000);
+        setMenuOpen(false);
     }
 
-    function setButtonLoading(isLoading) {
-        if (!submitBtn) return;
-        submitBtn.disabled = isLoading;
-        submitBtn.style.opacity = isLoading ? '0.6' : '1';
-        submitBtn.innerHTML = isLoading ? 'Отправка... <i class="fas fa-spinner fa-pulse"></i>' : 'Отправить запрос →';
-    }
+    function initActiveNavigation() {
+        const links = $$('.nav-link[href^="#"]');
+        if (!links.length) return;
 
-    form.addEventListener('submit', async (e) => {
-        e.preventDefault();
+        const sectionMap = new Map();
 
-        const name = document.getElementById('userName')?.value.trim();
-        const email = document.getElementById('userEmail')?.value.trim();
-        const message = document.getElementById('userMessage')?.value.trim();
+        links.forEach((link) => {
+            const id = link.getAttribute('href').slice(1);
+            const section = document.getElementById(id);
+            if (!section) return;
 
-        // Валидация
-        if (!name) {
-            showMessage('Пожалуйста, введите ваше имя', true);
-            return;
-        }
+            if (!sectionMap.has(section)) sectionMap.set(section, []);
+            sectionMap.get(section).push(link);
+        });
 
-        if (!email) {
-            showMessage('Пожалуйста, введите ваш email', true);
-            return;
-        }
+        const sections = Array.from(sectionMap.keys());
+        if (!sections.length) return;
 
-        const emailRegex = /^[^\s@]+@([^\s@]+\.)+[^\s@]+$/;
-        if (!emailRegex.test(email)) {
-            showMessage('Пожалуйста, введите корректный email', true);
-            return;
-        }
+        let ticking = false;
 
-        if (!message) {
-            showMessage('Пожалуйста, напишите ваше сообщение', true);
-            return;
-        }
+        function updateActiveLink() {
+            ticking = false;
 
-        if (message.length < 10) {
-            showMessage('Сообщение должно содержать хотя бы 10 символов', true);
-            return;
-        }
+            const offset = window.scrollY + 140;
+            let currentSection = sections[0];
 
-        if (!isConsentGiven) {
-            showMessage('Пожалуйста, дайте согласие на обработку персональных данных', true);
-            // Добавляем визуальную индикацию ошибки для чекбокса
-            if (privacyCheckbox) {
-                privacyCheckbox.style.outline = '2px solid #ff6b6b';
-                privacyCheckbox.style.outlineOffset = '2px';
-                setTimeout(() => {
-                    privacyCheckbox.style.outline = '';
-                }, 2000);
-            }
-            return;
-        }
-
-        setButtonLoading(true);
-
-        try {
-            const formData = new URLSearchParams();
-            formData.append('name', name);
-            formData.append('email', email);
-            formData.append('message', message);
-            formData.append('consent', 'yes');
-
-            const response = await fetch('sendmail.php', {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/x-www-form-urlencoded',
-                },
-                body: formData
+            sections.forEach((section) => {
+                const top = section.getBoundingClientRect().top + window.scrollY;
+                if (top <= offset) currentSection = section;
             });
 
-            const result = await response.json();
-
-            if (result.success) {
-                showMessage('Спасибо!!! Ваше сообщение отправлено. Мы свяжемся с вами в ближайшее время.');
-                form.reset();
-            } else {
-                showMessage('Ошибка!!! ' + (result.message || 'Ошибка отправки'), true);
+            // Если страница прокручена до самого низа — подсвечиваем последний раздел
+            const documentHeight = document.documentElement.scrollHeight;
+            if (window.scrollY + window.innerHeight >= documentHeight - 4) {
+                currentSection = sections[sections.length - 1];
             }
 
-        } catch (error) {
-            console.error('Ошибка:', error);
-            showMessage('Ошибка соединения. Пожалуйста, попробуйте позже или напишите нам на e@digital19.ru', true);
-        } finally {
-            setButtonLoading(false);
-        }
-    });
-})();
-
-document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-    anchor.addEventListener('click', function (e) {
-        const targetId = this.getAttribute('href');
-        if (targetId === "#") return;
-        const targetElem = document.querySelector(targetId);
-        if (targetElem) {
-            e.preventDefault();
-            targetElem.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        }
-    });
-});
-
-document.querySelector('.nav-link[href="#home"]').classList.add('active');
-window.dispatchEvent(new Event('scroll'));
-
-document.addEventListener('DOMContentLoaded', () => {
-    const bulb = document.getElementById('bulb3d');
-    const scene = document.getElementById('scene3d');
-
-    if (!bulb || !scene) return;
-
-    // Текущие углы поворота
-    let rotX = 0;
-    let rotY = 0;
-    // Скорость инерции
-    let velocityX = 0;
-    let velocityY = 0;
-
-    // Состояние перетаскивания
-    let isDragging = false;
-    let lastMouseX = 0;
-    let lastMouseY = 0;
-
-    // Чувствительность
-    const SENSITIVITY = 0.5;
-    const WHEEL_SENSITIVITY = 0.3;
-
-    // Применяем трансформацию к лампочке
-    function applyTransform() {
-        bulb.style.transform = `rotateX(${rotX}deg) rotateY(${rotY}deg)`;
-    }
-
-    bulb.addEventListener('mousedown', (e) => {
-        isDragging = true;
-        lastMouseX = e.clientX;
-        lastMouseY = e.clientY;
-        bulb.classList.add('dragging');
-        velocityX = 0;
-        velocityY = 0;
-        e.preventDefault();
-    });
-
-    // МЫШЬ: перетаскивание
-    document.addEventListener('mousemove', (e) => {
-        if (!isDragging) return;
-
-        const deltaX = e.clientX - lastMouseX;
-        const deltaY = e.clientY - lastMouseY;
-
-        rotY += deltaX * SENSITIVITY;
-        rotX -= deltaY * SENSITIVITY;
-
-        // Ограничиваем вертикальный поворот (чтобы не переворачивалась)
-        rotX = Math.max(-60, Math.min(60, rotX));
-
-        // Запоминаем скорость для инерции
-        velocityY = deltaX * SENSITIVITY;
-        velocityX = -deltaY * SENSITIVITY;
-
-        lastMouseX = e.clientX;
-        lastMouseY = e.clientY;
-
-        applyTransform();
-    });
-
-    // МЫШЬ: окончание перетаскивания
-    document.addEventListener('mouseup', () => {
-        if (!isDragging) return;
-        isDragging = false;
-        bulb.classList.remove('dragging');
-    });
-
-    bulb.addEventListener('wheel', (e) => {
-        e.preventDefault();
-        rotY += e.deltaY * WHEEL_SENSITIVITY;
-        applyTransform();
-    }, { passive: false });
-
-    bulb.addEventListener('touchstart', (e) => {
-        if (e.touches.length === 1) {
-            isDragging = true;
-            lastMouseX = e.touches[0].clientX;
-            lastMouseY = e.touches[0].clientY;
-            bulb.classList.add('dragging');
-            velocityX = 0;
-            velocityY = 0;
-        }
-    }, { passive: true });
-
-    bulb.addEventListener('touchmove', (e) => {
-        if (!isDragging || e.touches.length !== 1) return;
-        e.preventDefault();
-
-        const touch = e.touches[0];
-        const deltaX = touch.clientX - lastMouseX;
-        const deltaY = touch.clientY - lastMouseY;
-
-        rotY += deltaX * SENSITIVITY;
-        rotX -= deltaY * SENSITIVITY;
-        rotX = Math.max(-60, Math.min(60, rotX));
-
-        velocityY = deltaX * SENSITIVITY;
-        velocityX = -deltaY * SENSITIVITY;
-
-        lastMouseX = touch.clientX;
-        lastMouseY = touch.clientY;
-
-        applyTransform();
-    }, { passive: false });
-
-    bulb.addEventListener('touchend', () => {
-        isDragging = false;
-        bulb.classList.remove('dragging');
-    });
-
-    function inertiaLoop() {
-        if (!isDragging) {
-            // Применяем затухание
-            if (Math.abs(velocityY) > 0.01 || Math.abs(velocityX) > 0.01) {
-                rotY += velocityY;
-                rotX += velocityX;
-                rotX = Math.max(-60, Math.min(60, rotX));
-
-                velocityY *= 0.95; // Коэффициент трения
-                velocityX *= 0.95;
-
-                applyTransform();
-            } else {
-                // Плавный возврат к нулю по X, если инерция закончилась
-                if (Math.abs(rotX) > 0.1) {
-                    rotX += (0 - rotX) * 0.03;
-                    applyTransform();
+            links.forEach((link) => {
+                const isActive = sectionMap.get(currentSection)?.includes(link);
+                link.classList.toggle('active', Boolean(isActive));
+                if (isActive) {
+                    link.setAttribute('aria-current', 'true');
+                } else {
+                    link.removeAttribute('aria-current');
                 }
-            }
+            });
         }
-        requestAnimationFrame(inertiaLoop);
-    }
-    inertiaLoop();
 
-    let hasInteracted = false;
+        function requestUpdate() {
+            if (ticking) return;
+            ticking = true;
+            requestAnimationFrame(updateActiveLink);
+        }
 
-    function autoHint() {
-        if (hasInteracted) return;
-        // Лёгкое покачивание, пока пользователь не тронул лампочку
-        rotY = Math.sin(Date.now() / 2000) * 15;
-        applyTransform();
-        requestAnimationFrame(autoHint);
+        window.addEventListener('scroll', requestUpdate, { passive: true });
+        window.addEventListener('resize', requestUpdate);
+        updateActiveLink();
     }
 
-    bulb.addEventListener('mousedown', () => { hasInteracted = true; });
-    bulb.addEventListener('touchstart', () => { hasInteracted = true; });
-    bulb.addEventListener('wheel', () => { hasInteracted = true; });
+    function initSmoothScroll() {
+        document.addEventListener('click', (event) => {
+            const anchor = event.target.closest('a[href^="#"]');
+            if (!anchor) return;
 
-    // Запускаем подсказку через 1 секунду после загрузки
-    setTimeout(autoHint, 1000);
-});
+            const href = anchor.getAttribute('href');
+            if (!href || href === '#') return;
+
+            const target = document.getElementById(href.slice(1));
+            if (!target) return;
+
+            event.preventDefault();
+
+            target.scrollIntoView({
+                behavior: prefersReducedMotion ? 'auto' : 'smooth',
+                block: 'start'
+            });
+
+            const revealTarget = target.classList.contains('reveal') ? target : target.closest('.reveal');
+            if (revealTarget) revealTarget.classList.add('active');
+
+            if (history.replaceState) history.replaceState(null, '', href);
+        });
+    }
+
+    function observeReveals() {
+        const elements = $$('.reveal');
+        if (!elements.length) return;
+
+        if (!('IntersectionObserver' in window)) {
+            elements.forEach((element) => element.classList.add('active'));
+            return;
+        }
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, {
+            threshold: 0.12,
+            rootMargin: '0px 0px -8% 0px'
+        });
+
+        elements.forEach((element) => observer.observe(element));
+
+        // Страховка для блоков, которые уже видны на первом экране
+        requestAnimationFrame(() => {
+            elements.forEach((element) => {
+                const rect = element.getBoundingClientRect();
+                if (rect.top < window.innerHeight - 40) element.classList.add('active');
+            });
+        });
+    }
+
+    function initTechTabs() {
+        const tabs = $$('.tab-btn');
+        const panels = $$('.tab-content');
+
+        if (!tabs.length || !panels.length) return;
+
+        function activateTab(tab) {
+            const targetId = tab.dataset.tab;
+
+            tabs.forEach((button) => {
+                const isActive = button === tab;
+                button.classList.toggle('active', isActive);
+                button.setAttribute('aria-selected', String(isActive));
+                button.setAttribute('tabindex', isActive ? '0' : '-1');
+            });
+
+            panels.forEach((panel) => {
+                const isActive = panel.id === targetId;
+                panel.classList.toggle('active', isActive);
+                panel.setAttribute('aria-hidden', String(!isActive));
+            });
+        }
+
+        tabs.forEach((tab, index) => {
+            tab.addEventListener('click', () => activateTab(tab));
+
+            tab.addEventListener('keydown', (event) => {
+                let nextIndex = null;
+
+                if (event.key === 'ArrowRight' || event.key === 'ArrowDown') {
+                    nextIndex = (index + 1) % tabs.length;
+                } else if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') {
+                    nextIndex = (index - 1 + tabs.length) % tabs.length;
+                } else if (event.key === 'Home') {
+                    nextIndex = 0;
+                } else if (event.key === 'End') {
+                    nextIndex = tabs.length - 1;
+                }
+
+                if (nextIndex === null) return;
+
+                event.preventDefault();
+                activateTab(tabs[nextIndex]);
+                tabs[nextIndex].focus();
+            });
+        });
+
+        activateTab(tabs.find((tab) => tab.classList.contains('active')) || tabs[0]);
+    }
+
+    function renderPortfolio() {
+        const grid = document.getElementById('portfolioGrid');
+        if (!grid) return;
+
+        grid.innerHTML = portfolioData.map((project, index) => `
+            <article class="portfolio-item reveal" style="--i: ${index}">
+                <a class="portfolio-preview" href="${project.link}" target="_blank" rel="noopener noreferrer"
+                    aria-label="Открыть сайт «${project.title}» в новой вкладке">
+                    <div class="portfolio-browser">
+                        <span class="portfolio-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                        <span class="portfolio-tag">${project.tag}</span>
+                        <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                    </div>
+                    <div class="portfolio-img">
+                        <img src="${project.icon}" alt="Сайт «${project.title}»" loading="lazy" decoding="async" width="640" height="360">
+                        <span class="portfolio-hover"><span>Открыть сайт <i class="fas fa-arrow-right" aria-hidden="true"></i></span></span>
+                    </div>
+                </a>
+                <div class="portfolio-info">
+                    <h3>${project.title}</h3>
+                    <p>${project.desc}</p>
+                    <div class="portfolio-footer">
+                        <a href="${project.link}" target="_blank" rel="noopener noreferrer" class="project-link">
+                            Посмотреть проект <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                        </a>
+                    </div>
+                </div>
+            </article>
+        `).join('');
+    }
+
+    function initContactForm() {
+        const form = document.getElementById('contactForm');
+        if (!form) return;
+
+        const formMessage = document.getElementById('formMessage');
+        const submitButton = document.getElementById('submitBtn');
+        const consentCheckbox = document.getElementById('privacyConsent');
+
+        function showMessage(text, isError = false) {
+            if (!formMessage) return;
+
+            formMessage.textContent = text;
+            formMessage.classList.toggle('is-error', isError);
+            formMessage.classList.toggle('is-success', !isError);
+            formMessage.setAttribute('role', 'status');
+        }
+
+        function setLoading(isLoading) {
+            if (!submitButton) return;
+
+            submitButton.disabled = isLoading;
+            submitButton.classList.toggle('is-loading', isLoading);
+            submitButton.innerHTML = isLoading
+                ? 'Отправляем... <i class="fas fa-spinner fa-pulse" aria-hidden="true"></i>'
+                : 'Отправить запрос <i class="fas fa-paper-plane" aria-hidden="true"></i>';
+        }
+
+        form.addEventListener('submit', async (event) => {
+            event.preventDefault();
+
+            const name = form.querySelector('#userName')?.value.trim() || '';
+            const email = form.querySelector('#userEmail')?.value.trim() || '';
+            const message = form.querySelector('#userMessage')?.value.trim() || '';
+            const consentGiven = Boolean(consentCheckbox?.checked);
+
+            if (!name) {
+                showMessage('Пожалуйста, укажите ваше имя.', true);
+                form.querySelector('#userName')?.focus();
+                return;
+            }
+
+            if (name.length < 2) {
+                showMessage('Имя должно содержать хотя бы 2 символа.', true);
+                form.querySelector('#userName')?.focus();
+                return;
+            }
+
+            const emailPattern = /^[^\s@]+@([^\s@]+\.)+[^\s@]+$/;
+            if (!emailPattern.test(email)) {
+                showMessage('Пожалуйста, введите корректный e-mail.', true);
+                form.querySelector('#userEmail')?.focus();
+                return;
+            }
+
+            if (message.length < 10) {
+                showMessage('Опишите задачу подробнее — хотя бы 10 символов.', true);
+                form.querySelector('#userMessage')?.focus();
+                return;
+            }
+
+            if (!consentGiven) {
+                showMessage('Дайте согласие на обработку персональных данных.', true);
+                consentCheckbox?.focus();
+                return;
+            }
+
+            setLoading(true);
+            showMessage('');
+
+            try {
+                const payload = new URLSearchParams({
+                    name,
+                    email,
+                    message,
+                    consent: 'yes'
+                });
+
+                const response = await fetch('sendmail.php', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8'
+                    },
+                    body: payload.toString()
+                });
+
+                const result = await response.json();
+
+                if (response.ok && result.success) {
+                    showMessage('Спасибо! Сообщение отправлено — мы свяжемся с вами в ближайшее время.');
+                    form.reset();
+                } else {
+                    showMessage(result.message || 'Не удалось отправить сообщение. Попробуйте ещё раз.', true);
+                }
+            } catch (error) {
+                console.error('Ошибка отправки формы:', error);
+                showMessage('Ошибка соединения. Напишите нам на e@digital19.ru или позвоните по телефону +7 (3902) 24-81-58.', true);
+            } finally {
+                setLoading(false);
+            }
+        });
+    }
+
+
+    function initScrollProgress() {
+        const bar = document.getElementById('scrollProgress');
+        if (!bar) return;
+
+        let ticking = false;
+
+        function update() {
+            ticking = false;
+            const scrollableHeight = document.documentElement.scrollHeight - window.innerHeight;
+            const progress = scrollableHeight > 0 ? window.scrollY / scrollableHeight : 0;
+            bar.style.transform = `scaleX(${Math.min(1, Math.max(0, progress))})`;
+        }
+
+        function requestUpdate() {
+            if (ticking) return;
+            ticking = true;
+            requestAnimationFrame(update);
+        }
+
+        window.addEventListener('scroll', requestUpdate, { passive: true });
+        window.addEventListener('resize', requestUpdate);
+        update();
+    }
+
+
+    function initBackToTop() {
+        const button = document.getElementById('backToTop');
+        if (!button) return;
+
+        let ticking = false;
+
+        function update() {
+            ticking = false;
+            button.classList.toggle('show', window.scrollY > 600);
+        }
+
+        function requestUpdate() {
+            if (ticking) return;
+            ticking = true;
+            requestAnimationFrame(update);
+        }
+
+        window.addEventListener('scroll', requestUpdate, { passive: true });
+        update();
+
+        button.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: prefersReducedMotion ? 'auto' : 'smooth'
+            });
+        });
+    }
+
+
+    function initCursorGlow() {
+        const glow = document.getElementById('cursorGlow');
+        if (!glow || !window.matchMedia('(pointer: fine)').matches) return;
+
+        document.addEventListener('pointermove', (event) => {
+            glow.style.transform = `translate3d(calc(${event.clientX}px - 50%), calc(${event.clientY}px - 50%), 0)`;
+            glow.classList.add('is-visible');
+        }, { passive: true });
+
+        document.addEventListener('pointerleave', () => {
+            glow.classList.remove('is-visible');
+        });
+    }
+
+
+    function initTechAnimations() {
+        $$('.tech-grid').forEach((grid) => {
+            Array.from(grid.querySelectorAll('.tech-item')).forEach((item, index) => {
+                item.style.setProperty('--tech-index', index);
+            });
+        });
+    }
+
+
+    function initCopyButtons() {
+        const buttons = $$('[data-copy-target]');
+        if (!buttons.length) return;
+
+        buttons.forEach((button) => {
+            button.addEventListener('click', async () => {
+                const target = document.querySelector(button.dataset.copyTarget);
+                if (!target) return;
+
+                const text = target.textContent.replace(/\n{3,}/g, '\n\n').trim();
+                let copied = false;
+
+                try {
+                    if (navigator.clipboard && window.isSecureContext) {
+                        await navigator.clipboard.writeText(text);
+                        copied = true;
+                    }
+                } catch (error) {
+                    copied = false;
+                }
+
+                if (!copied) {
+                    const textarea = document.createElement('textarea');
+                    textarea.value = text;
+                    textarea.setAttribute('readonly', '');
+                    textarea.style.position = 'fixed';
+                    textarea.style.opacity = '0';
+                    document.body.appendChild(textarea);
+                    textarea.select();
+
+                    try {
+                        copied = document.execCommand('copy');
+                    } catch (error) {
+                        copied = false;
+                    }
+
+                    textarea.remove();
+                }
+
+                if (!copied) {
+                    button.classList.add('is-error');
+                    return;
+                }
+
+                if (!button.dataset.originalLabel) {
+                    button.dataset.originalLabel = button.innerHTML;
+                }
+
+                button.classList.remove('is-error');
+                button.classList.add('is-copied');
+                button.innerHTML = '<i class="fas fa-check" aria-hidden="true"></i> Скопировано';
+
+                setTimeout(() => {
+                    button.classList.remove('is-copied');
+                    button.innerHTML = button.dataset.originalLabel;
+                }, 2000);
+            });
+        });
+    }
+
+    function syncHeaderOffset() {
+        const header = document.querySelector('header');
+        if (!header) return;
+
+        const offset = Math.round(header.getBoundingClientRect().height) + 16;
+        document.documentElement.style.setProperty('--header-offset', `${offset}px`);
+    }
+
+    function boot() {
+        syncHeaderOffset();
+        initNavigation();
+        initActiveNavigation();
+        initSmoothScroll();
+        initTechAnimations();
+        initTechTabs();
+        renderPortfolio();
+        observeReveals();
+        initContactForm();
+        initScrollProgress();
+        initBackToTop();
+        initCursorGlow();
+        initCopyButtons();
+
+        window.addEventListener('resize', syncHeaderOffset);
+        window.addEventListener('load', syncHeaderOffset);
+        if (document.fonts && document.fonts.ready) {
+            document.fonts.ready.then(syncHeaderOffset);
+        }
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', boot);
+    } else {
+        boot();
+    }
+})();

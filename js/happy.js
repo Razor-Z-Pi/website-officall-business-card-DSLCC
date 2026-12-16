@@ -1,15 +1,20 @@
-const trigger = document.getElementById('trigger');
-const object = document.getElementById('object');
-let timeoutId;
+(function initLogoEasterEgg() {
+    const trigger = document.getElementById('trigger');
+    const object = document.getElementById('object');
 
-trigger.addEventListener('mouseenter', function () {
-    // Добавляем небольшую задержку перед появлением
-    timeoutId = setTimeout(() => {
-        object.classList.add('show');
-    }, 100);
-});
+    if (!trigger || !object) return;
 
-trigger.addEventListener('mouseleave', function () {
-    clearTimeout(timeoutId);
-    object.classList.remove('show');
-});
+    let timeoutId;
+
+    trigger.addEventListener('mouseenter', () => {
+        clearTimeout(timeoutId);
+        timeoutId = setTimeout(() => {
+            object.classList.add('show');
+        }, 100);
+    });
+
+    trigger.addEventListener('mouseleave', () => {
+        clearTimeout(timeoutId);
+        object.classList.remove('show');
+    });
+})();

@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Реквизиты и контакты — Цифровые решения</title>
+    <meta name="description"
+        content="Реквизиты ООО «Цифровые Решения»: полное наименование, ИНН, КПП, ОГРН, юридический и фактический адрес, банковские реквизиты, телефоны и e-mail.">
+    <meta name="theme-color" content="#0A0F1A">
+    <meta name="author" lang="en" content="IT company «Digital Solutions»">
+    <meta name="author" lang="ru" content="IT-компания «Цифровые решения»">
+    <meta name="enot" content="8541fb29" />
+    <link rel="icon" type="image/png" href="./image/logo/logoBulbBrain.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&amp;family=Space+Grotesk:wght@400;500;600&amp;display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="./style/normalize.css">
+    <link rel="stylesheet" href="./style/style.css">
+    <link rel="stylesheet" href="./style/project.css">
+    <link rel="stylesheet" href="./style/info.css">
+    <noscript><style>.reveal { opacity: 1 !important; transform: none !important; }</style></noscript>
+</head>
+
+<body>
+    <a class="skip-link" href="#main">Перейти к содержимому</a>
+
+    <div class="loader-wrapper" id="loaderWrapper">
+        <div class="digital-loader">
+            <div class="loader-ring"></div>
+            <div class="loader-cube"></div>
+            <div class="loader-pixel"></div>
+            <div class="loader-pixel"></div>
+            <div class="loader-pixel"></div>
+            <div class="loader-pixel"></div>
+            <div class="loader-pixel"></div>
+            <div class="loader-pixel"></div>
+            <div class="loader-corner top-left"></div>
+            <div class="loader-corner bottom-right"></div>
+        </div>
+    </div>
+
+    <div class="nav-overlay" id="navOverlay"></div>
+
+    <div class="cookie-consent" id="cookieConsent">
+        <div class="cookie-content">
+            <div class="cookie-text">
+                <div class="cookie-icon">
+                    <i class="fas fa-cookie-bite" aria-hidden="true"></i>
+                </div>
+                <p>
+                    Мы используем файлы cookie для улучшения работы сайта, анализа трафика и персонализации контента.
+                    Продолжая использовать наш сайт, вы соглашаетесь с
+                    <a href="./privacy.html" id="privacyPolicyLink">политикой конфиденциальности</a>.
+                </p>
+            </div>
+            <div class="cookie-buttons">
+                <button class="cookie-btn cookie-btn-decline" id="declineCookies" type="button">Отклонить</button>
+                <button class="cookie-btn cookie-btn-accept" id="acceptCookies" type="button">Принять</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="bg-animate"></div>
+    <div class="moving-gradient"></div>
+    <div class="grid-lines"></div>
+    <canvas class="atom-bg" id="atomBg" aria-hidden="true"></canvas>
+    <div class="cursor-glow" id="cursorGlow"></div>
+
+    <header>
+        <div class="container">
+            <div class="navbar">
+                <div class="logo">
+                    <a href="index.html" id="trigger">
+                        <div class="logo">
+                            <div class="container-logo-liner">
+                                <img class="logo-title" src="./image/logo/logoBulbBrain.png" alt="" width="45"
+                                    height="45">
+                                <span class="logo-name">Цифровые<span style="color:#fcfcfc;"> Решения</span></span>
+                                <img class="logo-title hidden-object" src="./image/logo/Imprint.png" alt="" width="45"
+                                    height="45" id="object">
+                            </div>
+                            <p>IT-интеграция и инновации</p>
+                        </div>
+                    </a>
+                </div>
+
+                <button class="burger" id="burgerMenu" type="button" aria-label="Открыть меню"
+                    aria-controls="navLinks" aria-expanded="false">
+                    <i class="fas fa-bars" aria-hidden="true"></i>
+                </button>
+
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="index.html#home" class="nav-link">Главная</a></li>
+                    <li><a href="index.html#services" class="nav-link">Услуги</a></li>
+                    <li><a href="prices.html" class="nav-link">Цены</a></li>
+                    <li><a href="index.html#portfolio" class="nav-link">Портфолио</a></li>
+                    <li><a href="payment.html" class="nav-link">Оплата</a></li>
+                    <li><a href="index.html#contact" class="nav-link">Контакты</a></li>
+                    <li><a href="projects.html" class="nav-link">Решения</a></li>
+                    <li>
+                        <a href="https://max.ooocr.ru" target="_blank" rel="noopener noreferrer"
+                            class="btn btn-primary btn-pulse btn-nav">Написать в чат</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+    </header>
+
+    <main id="main">
+        <div class="container">
+            <nav class="page-breadcrumbs reveal" aria-label="Хлебные крошки">
+                <a href="index.html">Главная</a>
+                <span aria-hidden="true">/</span>
+                <span>Реквизиты</span>
+            </nav>
+
+            <div class="page-header reveal">
+                <h1>Реквизиты и контакты</h1>
+                <p class="section-sub">Официальные данные ООО «Цифровые Решения» для договоров, счетов и платёжных
+                    поручений.</p>
+            </div>
+
+            <div class="requisites-layout">
+                <section class="info-card reveal" aria-labelledby="requisites-title">
+                    <h2 id="requisites-title"><i class="fas fa-building-columns" aria-hidden="true"></i> Реквизиты организации</h2>
+                    <dl class="requisite-list">
+                        <div class="requisite-row">
+                            <dt>Полное наименование</dt>
+                            <dd>Общество с ограниченной ответственностью «Цифровые Решения»</dd>
+                        </div>
+                        <div class="requisite-row">
+                            <dt>Краткое наименование</dt>
+                            <dd>ООО «Цифровые Решения»</dd>
+                        </div>
+                        <div class="requisite-row">
+                            <dt>Юридический адрес</dt>
+                            <dd>655158, Республика Хакасия, г. Черногорск, ул. Моховская, д. 14/2</dd>
+                        </div>
+                        <div class="requisite-row">
+                            <dt>Фактический адрес</dt>
+                            <dd>Республика Хакасия, г. Абакан, ул. Вяткина, д. 39, 3 этаж, офис 310</dd>
+                        </div>
+                        <div class="requisite-row">
+                            <dt>ИНН</dt>
+                            <dd>1903029041</dd>
+                        </div>
+                        <div class="requisite-row">
+                            <dt>КПП</dt>
+                            <dd>190301001</dd>
+                        </div>
+                        <div class="requisite-row">
+                            <dt>ОГРН</dt>
+                            <dd>1191901004151</dd>
+                        </div>
+                        <div class="requisite-row">
+                            <dt>Расчётный счёт</dt>
+                            <dd>40702810071000003193</dd>
+                        </div>
+                        <div class="requisite-row">
+                            <dt>Банк</dt>
+                            <dd>АБАКАНСКОЕ ОТДЕЛЕНИЕ N8602 ПАО СБЕРБАНК</dd>
+                        </div>
+                        <div class="requisite-row">
+                            <dt>БИК</dt>
+                            <dd>049514608</dd>
+                        </div>
+                        <div class="requisite-row">
+                            <dt>Корреспондентский счёт</dt>
+                            <dd>30101810500000000608</dd>
+                        </div>
+                    </dl>
+
+                    <div class="requisite-actions">
+                        <button class="copy-btn" type="button" data-copy-target="#requisitesText">
+                            <i class="fas fa-copy" aria-hidden="true"></i> Скопировать реквизиты
+                        </button>
+                        <a href="./payment.html" class="btn btn-outline"><i class="fas fa-credit-card"
+                                aria-hidden="true"></i> Оплатить на сайте</a>
+                    </div>
+
+                    <pre id="requisitesText" class="sr-only">Общество с ограниченной ответственностью «Цифровые Решения» (ООО «Цифровые Решения»)
+Юридический адрес: 655158, Республика Хакасия, г. Черногорск, ул. Моховская, д. 14/2
+Фактический адрес: Республика Хакасия, г. Абакан, ул. Вяткина, д. 39, 3 этаж, офис 310
+ИНН/КПП: 1903029041/190301001
+ОГРН: 1191901004151
+Р/с: 40702810071000003193
+Банк: АБАКАНСКОЕ ОТДЕЛЕНИЕ N8602 ПАО СБЕРБАНК
+БИК: 049514608
+Корр. счёт: 30101810500000000608
+Телефон: +7 (3902) 248-158
+Мобильный: +7 (996) 933-00-23
+E-mail: hello@ooocr.ru, e@digital19.ru</pre>
+                </section>
+
+                <aside class="info-card reveal" aria-labelledby="contacts-title">
+                    <h2 id="contacts-title"><i class="fas fa-address-book" aria-hidden="true"></i> Свяжитесь с нами</h2>
+                    <div class="contact-lines">
+                        <div class="contact-line">
+                            <i class="fas fa-phone-alt" aria-hidden="true"></i>
+                            <div>
+                                <strong>Телефон</strong>
+                                <a href="tel:+73902248158">+7 (3902) 248-158</a>
+                            </div>
+                        </div>
+                        <div class="contact-line">
+                            <i class="fas fa-mobile-alt" aria-hidden="true"></i>
+                            <div>
+                                <strong>Мобильный телефон</strong>
+                                <a href="tel:+79969330023">+7 (996) 933-00-23</a>
+                            </div>
+                        </div>
+                        <div class="contact-line">
+                            <i class="fas fa-envelope" aria-hidden="true"></i>
+                            <div>
+                                <strong>Электронная почта</strong>
+                                <a href="mailto:hello@ooocr.ru">hello@ooocr.ru</a><br>
+                                <a href="mailto:e@digital19.ru">e@digital19.ru</a>
+                            </div>
+                        </div>
+                        <div class="contact-line">
+                            <i class="fas fa-map-marker-alt" aria-hidden="true"></i>
+                            <div>
+                                <strong>Офис</strong>
+                                Республика Хакасия, г. Абакан, ул. Вяткина, д. 39, 3 этаж, офис 310
+                            </div>
+                        </div>
+                        <div class="contact-line">
+                            <i class="fas fa-clock" aria-hidden="true"></i>
+                            <div>
+                                <strong>Режим работы</strong>
+                                Пн–Пт с 9:00 до 18:00
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="map-links">
+                        <a href="https://yandex.ru/maps/-/CPfwBBNd" target="_blank" rel="noopener noreferrer">
+                            <i class="fas fa-map-location-dot" aria-hidden="true"></i> Яндекс Карты
+                        </a>
+                        <a href="https://2gis.ru/abakan/search/%D1%83%D0%BB%D0%B8%D1%86%D0%B0%20%D0%92%D1%8F%D1%82%D0%BA%D0%B8%D0%BD%D0%B0%2C%2039/geo/9711522351677578/91.446207%2C53.72599"
+                            target="_blank" rel="noopener noreferrer">
+                            <i class="fas fa-location-dot" aria-hidden="true"></i> 2ГИС
+                        </a>
+                    </div>
+                </aside>
+            </div>
+
+            <div class="info-note reveal">
+                <i class="fas fa-file-invoice" aria-hidden="true"></i>
+                <span>Для оплаты по счёту используйте расчётный счёт и банковские реквизиты выше. Назначение платежа:
+                    оплата услуг по счёту № ___ от ___.___.20___. Закрывающие документы (акт, счёт, УПД) предоставляем
+                    по запросу. <a href="./offer.html">Договор-оферта</a> · <a href="./prices.html">Цены</a> ·
+                    <a href="./payment.html">Онлайн-оплата</a>.</span>
+            </div>
+
+            <div class="info-cta reveal">
+                <div>
+                    <h2>Нужен счёт или договор?</h2>
+                    <p>Напишите нам — подготовим счёт, договор и закроющие документы под вашу задачу.</p>
+                </div>
+                <div class="info-cta-actions">
+                    <a href="index.html#contact" class="btn btn-primary">Запросить счёт <i class="fas fa-arrow-right"
+                            aria-hidden="true"></i></a>
+                    <a href="./payment.html" class="btn btn-outline">Оплатить онлайн <i class="fas fa-credit-card"
+                            aria-hidden="true"></i></a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <section class="privacy-block">
+        <div class="container">
+            <nav class="privacy-block-liner" aria-label="Документы и информация">
+                <a href="./privacy-personal.html">Использование cookie-файлов</a>
+                <a href="./privacy.html">Политика обработки персональных данных</a>
+                <a href="./privacy-processing.html">Согласие на обработку персональных данных</a>
+                <a href="./offer.html">Договор-оферта на услуги</a>
+                <a href="./requisites.html">Реквизиты и контакты</a>
+                <a href="./prices.html">Цены на услуги</a>
+                <a href="./payment.html">Оплата услуг</a>
+            </nav>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <nav class="footer-nav" aria-label="Навигация в подвале">
+                <a href="index.html">Главная</a>
+                <a href="index.html#tech">Технологии</a>
+                <a href="index.html#services">Услуги</a>
+                <a href="prices.html">Цены</a>
+                <a href="index.html#portfolio">Портфолио</a>
+                <a href="index.html#partners">Партнёры</a>
+                <a href="payment.html">Оплата</a>
+                <a href="offer.html">Договор-оферта</a>
+                <a href="requisites.html">Реквизиты</a>
+                <a href="index.html#contact">Контакты</a>
+            </nav>
+            <div class="footer-logo">
+                <img class="logo-title" src="./image/logo/logoBulbBrain.png" alt="" width="60" height="60">
+            </div>
+            <div class="footer-legal">
+                <p><strong>Общество с ограниченной ответственностью «Цифровые Решения»</strong> (ООО «Цифровые
+                    Решения»)</p>
+                <p>Юридический адрес: 655158, Республика Хакасия, г. Черногорск, ул. Моховская, д. 14/2.<br>
+                    Фактический адрес: Республика Хакасия, г. Абакан, ул. Вяткина, д. 39, 3 этаж, офис 310.</p>
+                <p>ИНН 1903029041 · КПП 190301001 · ОГРН 1191901004151</p>
+                <p>Телефон: <a href="tel:+73902248158">+7 (3902) 248-158</a> · Мобильный:
+                    <a href="tel:+79969330023">+7 (996) 933-00-23</a><br>
+                    E-mail: <a href="mailto:hello@ooocr.ru">hello@ooocr.ru</a> ·
+                    <a href="mailto:e@digital19.ru">e@digital19.ru</a></p>
+            </div>
+            <p class="footer-copy">
+                © 2026 ООО «Цифровые Решения» — инновации, разработка и безопасность. Все права защищены.<br>
+                Информация и цены на сайте носят ознакомительный характер и не являются публичной офертой, за
+                исключением случаев, прямо предусмотренных <a href="./offer.html">Договором-офертой</a>,
+                определяемой положениями ст. 437 ГК РФ.
+            </p>
+        </div>
+    </footer>
+
+    <button class="back-to-top" id="backToTop" type="button" aria-label="Наверх">
+        <i class="fas fa-arrow-up" aria-hidden="true"></i>
+    </button>
+
+    <script src="./js/atom-bg.js"></script>
+    <script src="./js/app.js"></script>
+    <script src="./js/loader.js"></script>
+    <script src="./js/cookie.js"></script>
+    <script src="./js/happy.js"></script>
+
+    <!-- Yandex.Metrika counter -->
+    <script type="text/javascript">
+        (function (m, e, t, r, i, k, a) {
+            m[i] = m[i] || function () { (m[i].a = m[i].a || []).push(arguments) };
+            m[i].l = 1 * new Date();
+            for (var j = 0; j < document.scripts.length; j++) { if (document.scripts[j].src === r) { return; } }
+            k = e.createElement(t), a = e.getElementsByTagName(t)[0], k.async = 1, k.src = r, a.parentNode.insertBefore(k, a)
+        })(window, document, 'script', 'https://mc.yandex.ru/metrika/tag.js?id=108477628', 'ym');
+
+        ym(108477628, 'init', { ssr: true, webvisor: true, clickmap: true, ecommerce: "dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce: true, trackLinks: true });
+    </script>
+    <noscript>
+        <div><img src="https://mc.yandex.ru/watch/108477628" style="position:absolute; left:-9999px;" alt="" />
+        </div>
+    </noscript>
+    <!-- /Yandex.Metrika counter -->
+</body>
+
+</html>

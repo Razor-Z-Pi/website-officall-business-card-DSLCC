@@ -59,14 +59,14 @@
     display: inline-flex;
     align-items: center;
     gap: 10px;
-    background: rgba(45, 212, 191, 0.1);
+    background: rgba(120, 146, 231, 0.1);
     color: var(--accent-cyan);
     padding: 12px 24px;
     border-radius: 40px;
     text-decoration: none;
     font-weight: 500;
     transition: var(--transition-smooth);
-    border: 1px solid rgba(45, 212, 191, 0.2);
+    border: 1px solid rgba(120, 146, 231, 0.2);
 }
 
 .back-button:hover {
@@ -78,6 +78,150 @@
 
 .privacy-content {
     padding: 60px 0 100px;
+}
+
+.privacy-layout {
+    display: grid;
+    grid-template-columns: 268px minmax(0, 1fr);
+    gap: 30px;
+    align-items: start;
+}
+
+.privacy-toc {
+    position: sticky;
+    top: calc(var(--header-offset, 100px) + 8px);
+    padding: 22px;
+    border: 1px solid var(--border-dim);
+    border-radius: 24px;
+    background: rgba(15, 23, 40, 0.62);
+    backdrop-filter: blur(8px);
+    max-height: calc(100vh - var(--header-offset, 100px) - 40px);
+    overflow-y: auto;
+}
+
+.privacy-toc h2 {
+    margin: 0 0 14px;
+    color: var(--text-dim);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+}
+
+.privacy-toc ol {
+    display: grid;
+    gap: 3px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.privacy-toc a {
+    display: block;
+    padding: 8px 11px;
+    border-left: 2px solid transparent;
+    border-radius: 0 10px 10px 0;
+    color: var(--text-dim);
+    font-size: 0.84rem;
+    line-height: 1.4;
+    transition: color 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+}
+
+.privacy-toc a:hover,
+.privacy-toc a.active {
+    color: #ffffff;
+    background: rgba(120, 146, 231, 0.1);
+    border-left-color: var(--accent-cyan);
+}
+
+.privacy-body {
+    min-width: 0;
+}
+
+.privacy-card p:last-child,
+.privacy-card ul:last-child,
+.privacy-card ol:last-child {
+    margin-bottom: 0;
+}
+
+.privacy-lead {
+    color: var(--text-dim);
+    font-size: 1.02rem;
+    line-height: 1.7;
+}
+
+.privacy-note {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-top: 20px;
+    padding: 14px 18px;
+    border: 1px solid rgba(120, 146, 231, 0.2);
+    border-radius: 14px;
+    background: rgba(120, 146, 231, 0.06);
+    color: var(--text-dim);
+    font-size: 0.86rem;
+    line-height: 1.55;
+}
+
+.privacy-note i {
+    margin-top: 3px;
+    color: var(--accent-cyan);
+}
+
+.privacy-table-wrap {
+    margin: 22px 0 4px;
+    overflow-x: auto;
+    border: 1px solid var(--border-dim);
+    border-radius: 16px;
+}
+
+.privacy-table {
+    width: 100%;
+    min-width: 640px;
+    border-collapse: collapse;
+    font-size: 0.86rem;
+}
+
+.privacy-table th,
+.privacy-table td {
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--border-dim);
+    border-right: 1px solid var(--border-dim);
+    text-align: left;
+    vertical-align: top;
+    line-height: 1.55;
+}
+
+.privacy-table th:last-child,
+.privacy-table td:last-child {
+    border-right: none;
+}
+
+.privacy-table thead th {
+    background: rgba(120, 146, 231, 0.08);
+    color: var(--text-light);
+    font-weight: 600;
+}
+
+.privacy-table tbody tr:last-child th,
+.privacy-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.privacy-table tbody th {
+    color: var(--text-light);
+    font-weight: 600;
+}
+
+.privacy-table a {
+    color: var(--accent-cyan);
+    word-break: normal;
+    overflow-wrap: anywhere;
+}
+
+.privacy-table a:hover {
+    text-decoration: underline;
 }
 
 .privacy-header {
@@ -162,6 +306,29 @@
     color: var(--accent-cyan);
 }
 
+.privacy-list {
+    display: grid;
+    gap: 14px;
+    margin: 22px 0;
+    padding-left: 22px;
+    color: var(--text-dim);
+    line-height: 1.7;
+}
+
+.privacy-list li {
+    padding-left: 4px;
+}
+
+.privacy-list a {
+    color: var(--accent-cyan);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+
+.privacy-list a:hover {
+    color: #ffffff;
+}
+
 .divider {
     height: 1px;
     background: linear-gradient(90deg, transparent, var(--accent-cyan), transparent);
@@ -214,6 +381,23 @@
     transform: translateY(0);
 }
 
+@media (max-width: 1024px) {
+    .privacy-layout {
+        grid-template-columns: 1fr;
+        gap: 24px;
+    }
+
+    .privacy-toc {
+        position: static;
+        max-height: none;
+        padding: 18px;
+    }
+
+    .privacy-toc ol {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
 @media (max-width: 768px) {
     .container {
         padding: 0 20px;
@@ -241,6 +425,10 @@
 
     .back-button {
         padding: 12px 16px;
+    }
+
+    .privacy-toc ol {
+        grid-template-columns: 1fr;
     }
 }
 

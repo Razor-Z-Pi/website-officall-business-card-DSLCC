@@ -4,32 +4,39 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>IT-компания «Цифровые решения»</title>
+    <title>Согласие на обработку персональных данных — Цифровые решения</title>
+    <meta name="description"
+        content="Согласие на обработку персональных данных ООО «Цифровые решения»: оператор, цели, перечень данных и порядок отзыва согласия.">
+    <meta name="theme-color" content="#0A0F1A">
     <meta name="author" lang="en" content="IT company «Digital Solutions»">
     <meta name="author" lang="ru" content="IT-компания «Цифровые решения»">
-    <meta name="description"
-        content="Политика конфиденциальности и обработки персональных данных IT-компании «Цифровые решения».">
-    <!-- Font Awesome 6 -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-    <!-- Google Fonts -->
+    <meta name="enot" content="8541fb29" />
+    <link rel="icon" type="image/png" href="./image/logo/logoBulbBrain.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
     <link
-        href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&family=Space+Grotesk:wght@400;500;600&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&amp;family=Space+Grotesk:wght@400;500;600&amp;display=swap"
         rel="stylesheet">
     <link rel="stylesheet" href="./style/normalize.css">
     <link rel="stylesheet" href="./style/privacy.css">
     <link rel="stylesheet" href="./style/style.css">
+    <noscript><style>.reveal { opacity: 1 !important; transform: none !important; }</style></noscript>
 </head>
 
 <body>
+    <a class="skip-link" href="#main">Перейти к содержимому</a>
+
     <div class="bg-animate"></div>
     <div class="moving-gradient"></div>
     <div class="grid-lines"></div>
+    <canvas class="atom-bg" id="atomBg" aria-hidden="true"></canvas>
 
     <div class="cookie-consent" id="cookieConsent">
         <div class="cookie-content">
             <div class="cookie-text">
                 <div class="cookie-icon">
-                    <i class="fas fa-cookie-bite"></i>
+                    <i class="fas fa-cookie-bite" aria-hidden="true"></i>
                 </div>
                 <p>
                     Мы используем файлы cookie для улучшения работы сайта, анализа трафика и персонализации контента.
@@ -38,8 +45,8 @@
                 </p>
             </div>
             <div class="cookie-buttons">
-                <button class="cookie-btn cookie-btn-decline" id="declineCookies">Отклонить</button>
-                <button class="cookie-btn cookie-btn-accept" id="acceptCookies">Принять</button>
+                <button class="cookie-btn cookie-btn-decline" id="declineCookies" type="button">Отклонить</button>
+                <button class="cookie-btn cookie-btn-accept" id="acceptCookies" type="button">Принять</button>
             </div>
         </div>
     </div>
@@ -47,71 +54,90 @@
     <header>
         <div class="container">
             <div class="navbar">
-                <a href="index.html" style="text-decoration: none;">
+                <a href="index.html" id="trigger">
                     <div class="logo">
                         <div class="container-logo-liner">
-                            <img class="logo-title" src="./image/logo/logoBulbBrain.png" alt="Цифровые Решения"
-                                srcset="">
-                            <h1>Цифровые<span style="color:#fcfcfc;"> Решения</span></h1>
-                            <img class="logo-title hidden-object" src="./image/logo/Imprint.png" alt="Цифровые Решения"
-                                srcset="" id="object">
+                            <img class="logo-title" src="./image/logo/logoBulbBrain.png" alt="" width="45"
+                                height="45">
+                            <span class="logo-name">Цифровые<span style="color:#fcfcfc;"> Решения</span></span>
+                            <img class="logo-title hidden-object" src="./image/logo/Imprint.png" alt="" width="45"
+                                height="45" id="object">
                         </div>
                         <p>IT-интеграция и инновации</p>
                     </div>
                 </a>
-                <a href="index.html" class="back-button">
-                    <i class="fas fa-arrow-left"></i>
+                <a href="index.html" class="back-button" aria-label="Вернуться на главную">
+                    <i class="fas fa-arrow-left" aria-hidden="true"></i>
                     <span>Вернуться на главную</span>
                 </a>
             </div>
         </div>
     </header>
 
-    <main class="privacy-content">
+    <main class="privacy-content" id="main">
         <div class="container">
             <div class="privacy-header reveal">
                 <h1>Согласие на обработку персональных данных</h1>
+                <p class="privacy-lead">Что именно вы подтверждаете, отправляя форму на сайте, и как это согласие можно
+                    отозвать.</p>
             </div>
 
-            <div class="privacy-card reveal">
-                <p>
-                    В соответствии со статьей 9 Федерального закона от 27.07.2006 № 152-ФЗ «О персональных данных» даю
-                    свое согласие в целях, указанных ниже, Оператору на обработку персональных данных с использованием
-                    сайта в сети «Интернет»:<br>
-                    1. Оператор: Общество с ограниченной ответственностью «Цифровые Решения»<br>
-                    ОГРН 1191901004151<br>
-                    ИНН 1903029041<br>
-                    Адрес: 655017, г. Абакан, ул. Советская, 73, оф. 301<br>
-                    E-mail: e@digital19.ru<br>
-                    2.Цель обработки персональных данных: Обработка обращений и заказов услуг, оставленных через
-                    веб-формы на сайте, и информирование о ходе их выполнения.<br>
-                    3.Перечень персональных данных, на обработку которых дается согласие: фамилия, имя, отчество, номер
-                    телефона, адрес электронной почты.<br>
-                    4.Перечень действий с персональными данными: сбор, запись, систематизация, накопление, хранение,
-                    уточнение (обновление, изменение), извлечение, использование, блокирование, удаление,
-                    уничтожение.<br>
-                    5.Настоящее согласие действует до достижения целей обработки и истечения, определяемых в
-                    соответствии с законодательством Российской Федерации сроков хранения персональных данных.<br>
-                    6.Согласие на обработку персональных данных может быть отозвано субъектом персональных данных путем
-                    подачи письменного заявления в адрес оператора одним из способов: по адресу электронной почты:
-                    navigator.systems@yandex.ru или по почтовому адресу, указанному напротив наименования оператора
-                    выше. В случае отзыва субъектом персональных данных согласия на обработку персональных данных
-                    оператор вправе продолжить обработку персональных данных без согласия субъекта персональных данных
-                    при наличии оснований, указанных в пп. 2 - 11 ч. 1 ст.6, ч. 2 ст.10 и ч. 2 ст. 11 Федерального
-                    закона от 27.07.2006 № 152-ФЗ «О персональных данных».
+            <section class="privacy-card reveal">
+                <h2>Условия согласия</h2>
+                <p class="privacy-lead">
+                    В соответствии со статьей 9 Федерального закона от 27.07.2006 № 152-ФЗ «О персональных данных» я
+                    даю свое согласие в целях, указанных ниже, Оператору на обработку персональных данных с
+                    использованием сайта в сети «Интернет».
                 </p>
-                <p>
-                    С полным текстом Политики обработки персональных данных, размещенной на сайте Оператора,
-                    ознакомлен(а).
-                </p>
-            </div>
+
+                <ol class="privacy-list">
+                    <li>
+                        <strong>Оператор:</strong> Общество с ограниченной ответственностью «Цифровые Решения»,
+                        ОГРН 1191901004151, КПП 190301001, ИНН 1903029041, юридический адрес: 655158, Республика
+                        Хакасия, г. Черногорск, ул. Моховская, д. 14/2,
+                        e-mail: <a href="mailto:hello@ooocr.ru">hello@ooocr.ru</a>.
+                    </li>
+                    <li>
+                        <strong>Цель обработки персональных данных:</strong> обработка обращений и заказов услуг,
+                        оставленных через веб-формы на сайте, и информирование о ходе их выполнения.
+                    </li>
+                    <li>
+                        <strong>Перечень персональных данных,</strong> на обработку которых дается согласие: фамилия,
+                        имя, отчество, номер телефона, адрес электронной почты.
+                    </li>
+                    <li>
+                        <strong>Перечень действий с персональными данными:</strong> сбор, запись, систематизация,
+                        накопление, хранение, уточнение (обновление, изменение), извлечение, использование,
+                        блокирование, удаление, уничтожение.
+                    </li>
+                    <li>
+                        Настоящее согласие действует до достижения целей обработки и истечения определяемых в
+                        соответствии с законодательством Российской Федерации сроков хранения персональных данных.
+                    </li>
+                    <li>
+                        Согласие на обработку персональных данных может быть отозвано субъектом персональных данных
+                        путем подачи письменного заявления в адрес оператора одним из способов: по адресу электронной
+                        почты <a href="mailto:hello@ooocr.ru">hello@ooocr.ru</a> или по почтовому адресу, указанному
+                        выше. В случае отзыва субъектом персональных данных согласия на обработку персональных данных
+                        оператор вправе продолжить обработку персональных данных без согласия субъекта при наличии
+                        оснований, указанных в пп. 2–11 ч. 1 ст. 6, ч. 2 ст. 10 и ч. 2 ст. 11 Федерального закона от
+                        27.07.2006 № 152-ФЗ «О персональных данных».
+                    </li>
+                </ol>
+
+                <div class="privacy-note">
+                    <i class="fas fa-circle-info" aria-hidden="true"></i>
+                    <span>С полным текстом Политики обработки персональных данных, размещенной на сайте Оператора,
+                        я ознакомлен(а).</span>
+                </div>
+            </section>
 
             <div class="contact-block reveal">
                 <h3>Остались вопросы?</h3>
-                <p>Если вы не нашли ответ на свой вопрос или хотите уточнить информацию, свяжитесь с нами любым удобным
-                    способом.</p>
+                <p>Если вы не нашли ответ на свой вопрос или хотите уточнить информацию, свяжитесь с нами любым
+                    удобным способом.</p>
                 <a href="index.html#contact" class="contact-link">
-                    <i class="fas fa-paper-plane"></i>
+                    <i class="fas fa-paper-plane" aria-hidden="true"></i>
                     Связаться с нами
                 </a>
             </div>
@@ -119,29 +145,61 @@
     </main>
 
     <section class="privacy-block">
-        <div class="container privacy-block-liner">
-            <a class="personal-link-privacy" href="./privacy-personal.html">Использования Cookie-файлов на сайте</a><br>
-            <a class="personal-link-privacy" href="./privacy.html">Политика обработки персональных данных</a><br>
-            <a class="personal-link-privacy" href="./privacy-processing.html">Согласие на обработку персональных данных</a>
+        <div class="container">
+            <nav class="privacy-block-liner" aria-label="Документы и информация">
+                <a href="./privacy-personal.html">Использование cookie-файлов</a>
+                <a href="./privacy.html">Политика обработки персональных данных</a>
+                <a href="./privacy-processing.html">Согласие на обработку персональных данных</a>
+                <a href="./offer.html">Договор-оферта на услуги</a>
+                <a href="./requisites.html">Реквизиты и контакты</a>
+                <a href="./prices.html">Цены на услуги</a>
+                <a href="./payment.html">Оплата услуг</a>
+            </nav>
         </div>
     </section>
 
     <footer>
         <div class="container">
+            <nav class="footer-nav" aria-label="Навигация в подвале">
+                <a href="index.html">Главная</a>
+                <a href="index.html#tech">Технологии</a>
+                <a href="index.html#services">Услуги</a>
+                <a href="prices.html">Цены</a>
+                <a href="index.html#portfolio">Портфолио</a>
+                <a href="index.html#partners">Партнёры</a>
+                <a href="payment.html">Оплата</a>
+                <a href="offer.html">Договор-оферта</a>
+                <a href="requisites.html">Реквизиты</a>
+                <a href="index.html#contact">Контакты</a>
+            </nav>
             <div class="footer-logo">
-                <img class="logo-title" src="./image/logo/logoBulbBrain.png" alt="Цифровые Решения">
+                <img class="logo-title" src="./image/logo/logoBulbBrain.png" alt="" width="60" height="60">
             </div>
-            <p>
+            <div class="footer-legal">
+                <p><strong>Общество с ограниченной ответственностью «Цифровые Решения»</strong> (ООО «Цифровые
+                    Решения»)</p>
+                <p>Юридический адрес: 655158, Республика Хакасия, г. Черногорск, ул. Моховская, д. 14/2.<br>
+                    Фактический адрес: Республика Хакасия, г. Абакан, ул. Вяткина, д. 39, 3 этаж, офис 310.</p>
+                <p>ИНН 1903029041 · КПП 190301001 · ОГРН 1191901004151</p>
+                <p>Телефон: <a href="tel:+73902248158">+7 (3902) 248-158</a> · Мобильный:
+                    <a href="tel:+79969330023">+7 (996) 933-00-23</a><br>
+                    E-mail: <a href="mailto:hello@ooocr.ru">hello@ooocr.ru</a> ·
+                    <a href="mailto:e@digital19.ru">e@digital19.ru</a></p>
+            </div>
+            <p class="footer-copy">
                 © 2026 ООО «Цифровые Решения» — инновации, разработка и безопасность. Все права защищены.<br>
-                Обращаем Ваше внимание на то, что данный интернет-сайт носит исключительно информационный и
-                ознакомительный характер и ни при каких условиях информационные материалы и цены, размещенные на сайте,
-                не являются публичной офертой, определяемой положениями ст. 437 ГК РФ.
-                <br>ИНН: 1903029041, ОГРН: 1191901004151, Общество с ограниченной ответственностью «Цифровые
-                Решения».
+                Информация и цены на сайте носят ознакомительный характер и не являются публичной офертой, за
+                исключением случаев, прямо предусмотренных <a href="./offer.html">Договором-офертой</a>,
+                определяемой положениями ст. 437 ГК РФ.
             </p>
         </div>
     </footer>
 
+    <button class="back-to-top" id="backToTop" type="button" aria-label="Наверх">
+        <i class="fas fa-arrow-up" aria-hidden="true"></i>
+    </button>
+
+    <script src="./js/atom-bg.js"></script>
     <script src="./js/privacy.js"></script>
     <script src="./js/loader.js"></script>
     <script src="./js/happy.js"></script>
@@ -159,7 +217,7 @@
         ym(108477628, 'init', { ssr: true, webvisor: true, clickmap: true, ecommerce: "dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce: true, trackLinks: true });
     </script>
     <noscript>
-        <div><img src="https://mc.yandex.ru/watch/108477628&quot; style=" position:absolute; left:-9999px;" alt="" />
+        <div><img src="https://mc.yandex.ru/watch/108477628" style="position:absolute; left:-9999px;" alt="" />
         </div>
     </noscript>
     <!-- /Yandex.Metrika counter -->
